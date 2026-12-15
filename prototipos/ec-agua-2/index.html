@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipos 2 · EC del agua | Hidrogreen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f0f2e8;--s:#fff;--fg:#1c231d;--mu:#56635a;--ln:#d8dfcc;--g:#1e4d2b;--gs:#e2edda;--y:#D4A017}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 'Outfit',system-ui,sans-serif;padding:14px}
+.w{max-width:480px;margin:0 auto}h1{font:700 26px 'Fraunces',serif;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 16px}
+.o{background:var(--s);border-radius:20px;padding:16px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,50,30,.06),0 10px 28px rgba(20,50,30,.09)}
+.o h2{font:700 20px 'Fraunces',serif;margin:0 0 2px}.o .d{color:var(--mu);margin:0 0 12px;font-size:15px}
+.lb{font-weight:600;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.un{display:inline-flex;background:var(--bg);border:2px solid #7d8a80;border-radius:99px;padding:3px}
+.un button{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--mu);border-radius:99px;padding:7px 12px;min-height:36px;cursor:pointer}
+.un button[aria-pressed=true]{background:var(--g);color:#fff}
+.v{font:800 44px/1.05 'Outfit';text-align:center;color:var(--g);cursor:pointer}.v small{font-size:18px;font-weight:600;color:var(--mu);margin-left:4px}
+.v.e{color:var(--mu);font-size:26px;font-weight:600}
+.pm{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--g);background:var(--s);color:var(--g);font:700 28px/1 'Outfit';cursor:pointer;padding:0}
+.row{display:flex;align-items:center;gap:8px;justify-content:center}
+.ch{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.ch button,.kp button{font:inherit;font-weight:700;border:2px solid var(--ln);background:var(--s);border-radius:14px;min-height:48px;padding:8px 14px;cursor:pointer;color:var(--fg)}
+.ch button[aria-pressed=true]{border-color:var(--g);background:var(--gs)}
+.hint{color:var(--mu);font-size:14px;text-align:center;margin:4px 0 0}
+/* 1 */
+.sc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 16px)}.sc::-webkit-scrollbar{display:none}
+.rl{position:relative;flex:1;min-width:0}.rl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--y);border-radius:4px;z-index:2}
+.rl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff,transparent 20%,transparent 80%,#fff);pointer-events:none}
+.tk{flex:none;width:32px;height:56px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;color:var(--mu)}.tk i{width:2px;height:16px;background:var(--ln);margin-bottom:2px}.tk.m i{height:28px;background:#7d8a80}.tk span{height:16px}
+/* keypad */
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.kp button{font-size:24px;min-height:56px}.kp .ok{background:var(--g);color:#fff;border-color:var(--g)}
+/* 4 tarjetas */
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.cd{flex:none;width:128px;scroll-snap-align:center;border:3px solid var(--ln);border-radius:18px;padding:12px 8px;background:var(--s);cursor:pointer;text-align:center;font:inherit;color:inherit}.cd[aria-pressed=true]{border-color:var(--g);background:var(--gs)}
+.cd b{display:block;font-size:16px}.cd small{color:var(--mu);font-size:13px;display:block}.cd em{font:800 20px 'Outfit';font-style:normal;color:var(--g)}
+/* 5 ruedas */
+.wh{display:flex;gap:10px;justify-content:center;position:relative;margin-top:6px}.wh .c{flex:1;max-width:150px}.wh .c p{margin:0 0 4px;text-align:center;color:var(--mu);font-size:14px;font-weight:600}
+.wl{height:150px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:50px 0;border-radius:14px;background:var(--bg)}.wl::-webkit-scrollbar{display:none}
+.wl div{height:50px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;font:700 26px 'Outfit';color:#98a39a}
+.hl{position:absolute;left:0;right:0;top:calc(50% + 12px);height:50px;margin-top:-25px;border-top:3px solid var(--y);border-bottom:3px solid var(--y);pointer-events:none}
+</style></head><body><div class="w">
+<h1>EC del agua · 5 opciones nuevas</h1><p class="sub">Cada una trae la unidad integrada y un solo lugar para el valor. Probalas en el celu.</p>
+<div id="app"></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const O=[
+["1 · Todo en uno, con regla","Unidad chica al costado, número grande (tocalo para escribir), regla con − y +. Sin campo de texto aparte.",1],
+["2 · Valores frecuentes + ajuste fino","Botones con valores típicos (100 a 600) y − / + de a 10 para afinar.",2],
+["3 · Teclado numérico grande","Un display y un teclado tipo calculadora. Rápido si ya medís el agua.",3],
+["4 · Tipo de agua + ajuste","Tarjetas deslizables (lluvia, red, pozo) y − / + para afinar. Ideal si no tenés medidor.",4],
+["5 · Dos ruedas (centenas y decenas)","Ruedas verticales como el selector de hora del celular: elegís 300 y 60 = 360.",5]];
+const app=$("#app");
+O.forEach(([t,d,k])=>{const s=document.createElement("section");s.className="o";s.id="o"+k;s.innerHTML=`<h2>${t}</h2><p class="d">${d}</p><div class="b"></div>`;app.appendChild(s);build(k,$(".b",s))});
+function Z(root){ // estado: us (µS) o null, unidad
+  const z={us:null,u:"uS",cb:[]};z.set=(v,fromUI)=>{z.us=v;z.cb.forEach(f=>f(fromUI))};
+  z.fmt=()=>z.us===null?"—":(z.u==="uS"?String(Math.round(z.us)):(z.us/1000).toFixed(2).replace(".",","));
+  z.html=()=>z.us===null?"Elegí el valor":z.fmt()+"<small>"+(z.u==="uS"?"µS/cm":"mS/cm")+"</small>";
+  z.step=d=>z.set(Math.max(0,Math.min(1500,(z.us===null?300:z.us)+d*10)));return z}
+function unitBtns(z){const e=document.createElement("div");e.className="un";e.innerHTML='<button data-u="mS">mS/cm</button><button data-u="uS">µS/cm</button>';
+  const p=()=>e.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.u===z.u));p();
+  e.onclick=ev=>{const b=ev.target.closest("button");if(b){z.u=b.dataset.u;p();z.set(z.us)}};return e}
+function head(root,z,label,asBtn){const h=document.createElement("div");h.className="lb";h.innerHTML=`<span>${label}</span>`;h.appendChild(unitBtns(z));root.appendChild(h)}
+function disp(root,z,onTap){const v=document.createElement("div");v.className="v";const up=()=>{v.classList.toggle("e",z.us===null);v.innerHTML=z.html()};z.cb.push(up);up();if(onTap)v.onclick=onTap;root.appendChild(v);return v}
+function build(k,r){const z=Z(r);head(r,z,"EC del agua (sin nutrientes)");
+ if(k===1){const v=disp(r,z,()=>{if(v.querySelector("input"))return;v.innerHTML='<input inputmode="decimal" style="width:100%;font:800 38px Outfit;text-align:center;border:3px solid var(--y);border-radius:14px;padding:6px" placeholder="'+(z.u==="uS"?"Ej. 300":"Ej. 0,30")+'">';const i=v.querySelector("input");i.focus();const done=()=>{let n=parseFloat(i.value.replace(",","."));if(n>=0)z.set(Math.min(1500,z.u==="uS"?n:n*1000));else z.set(z.us)};i.onblur=done;i.onkeydown=e=>{if(e.key==="Enter")i.blur()}});
+  const row=document.createElement("div");row.className="row";row.innerHTML='<button class="pm">−</button><div class="rl"><div class="sc"></div></div><button class="pm">+</button>';r.appendChild(row);
+  const sc=$(".sc",row);for(let i=0;i<=150;i++){const t=document.createElement("div");t.className="tk"+(i%10?"":" m");t.innerHTML="<i></i><span>"+(i%10?"":i*10)+"</span>";sc.appendChild(t)}
+  let lock=0;z.cb.push(f=>{if(f!==true&&z.us!==null){lock=Date.now()+200;sc.scrollLeft=z.us/10*32}});
+  sc.onscroll=()=>{if(Date.now()<lock)return;const n=Math.round(sc.scrollLeft/32)*10;if(n!==z.us)z.set(n,true)};
+  const b=row.querySelectorAll(".pm");b[0].onclick=()=>z.step(-1);b[1].onclick=()=>z.step(1);
+  r.insertAdjacentHTML("beforeend",'<p class="hint">Deslizá la regla, usá − y + o tocá el número para escribirlo.</p>');}
+ if(k===2){disp(r,z);const ch=document.createElement("div");ch.className="ch";[100,200,300,400,500,600].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>z.set(n);ch.appendChild(b)});r.appendChild(ch);
+  z.cb.push(()=>ch.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.textContent===z.us)));
+  const row=document.createElement("div");row.className="row";row.innerHTML='<button class="pm">−</button><span class="hint" style="width:120px">afinar de a 10</span><button class="pm">+</button>';r.appendChild(row);const b=row.querySelectorAll(".pm");b[0].onclick=()=>z.step(-1);b[1].onclick=()=>z.step(1);}
+ if(k===3){let buf="";const v=disp(r,z);const kp=document.createElement("div");kp.className="kp";
+  const upd=()=>{if(buf==="")return z.set(null);let n=parseFloat(buf.replace(",","."));z.set(isNaN(n)?null:(z.u==="uS"?n:n*1000))};
+  ["1","2","3","4","5","6","7","8","9",",","0","⌫"].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{if(c==="⌫")buf=buf.slice(0,-1);else if(c!==","||(z.u==="mS"&&!buf.includes(",")))buf=(buf+c).slice(0,6);upd()};kp.appendChild(b)});r.appendChild(kp);z.cb.push(f=>{if(f===undefined||z.us===null){}});}
+ if(k===4){disp(r,z);const car=document.createElement("div");car.className="car";[["Lluvia / destilada","muy pura",20],["Agua de red","canilla",300],["Agua de pozo","más dura",600]].forEach(([a,b,n])=>{const c=document.createElement("button");c.className="cd";c.innerHTML=`<b>${a}</b><small>${b}</small><em>${n} µS</em>`;c.onclick=()=>z.set(n);car.appendChild(c)});r.appendChild(car);
+  z.cb.push(()=>car.querySelectorAll(".cd").forEach((c,i)=>c.setAttribute("aria-pressed",[20,300,600][i]===z.us)));
+  const row=document.createElement("div");row.className="row";row.innerHTML='<button class="pm">−</button><span class="hint" style="width:120px">afinar de a 10</span><button class="pm">+</button>';r.appendChild(row);const b=row.querySelectorAll(".pm");b[0].onclick=()=>z.step(-1);b[1].onclick=()=>z.step(1);}
+ if(k===5){disp(r,z);const wh=document.createElement("div");wh.className="wh";wh.innerHTML='<div class="c"><p>Centenas</p><div class="wl" id="wc"></div></div><div class="c"><p>Decenas</p><div class="wl" id="wd"></div></div><div class="hl"></div>';r.appendChild(wh);
+  const wc=$("#wc",wh),wd=$("#wd",wh);for(let i=0;i<=15;i++)wc.insertAdjacentHTML("beforeend","<div>"+i*100+"</div>");for(let i=0;i<10;i++)wd.insertAdjacentHTML("beforeend","<div>"+i*10+"</div>");
+  let lock=0;const rd=()=>{if(Date.now()<lock)return;const c=Math.min(15,Math.round(wc.scrollTop/50)),d=Math.round(wd.scrollTop/50);const n=Math.min(1500,c*100+Math.min(9,d)*10);if(n!==z.us)z.set(n,true)};wc.onscroll=rd;wd.onscroll=rd;
+  z.cb.push(f=>{if(f!==true&&z.us!==null){lock=Date.now()+200;wc.scrollTop=Math.floor(z.us/100)*50;wd.scrollTop=Math.round((z.us%100)/10)*50}});
+  r.insertAdjacentHTML("beforeend",'<p class="hint">Deslizá cada rueda hasta el valor.</p>');}
+}
+</script></body></html>
