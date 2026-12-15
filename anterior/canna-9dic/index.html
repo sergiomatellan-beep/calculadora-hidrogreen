@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadora EC/pH Hidrogreen</title>
+<meta name="claude:search" content="Calculadora de nutrientes para hidroponía de la Línea Canna de Hidrogreen. Cargás litros, EC del agua y semana de cultivo, y te indica en tandas cuántos mL de Nitromax, Activa y Esencial agregar hasta llegar a la EC objetivo, con el rango de pH a ajustar al final. Interfaz móvil en verde de marca, con pasos numerados y medidores.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+/* ============================================================
+   VOICE: técnico pero accesible, vos, imperativo amable.
+   IDEA: la libreta de preparación del cultivador, paso a paso.
+   PICTURE: dosis grandes por base y medidor de EC contra el objetivo.
+   COLOUR/TYPE: verde bosque #1E4D2B, lima #8DB600, bordó #8B1A1A sobre hueso #F0F2E8;
+   Fraunces (sustituto de Thermal VF) + Outfit (sustituto de Gravita Geo).
+   LAYOUT: una columna de 720px, barra de pasos arriba y objetivo fijo abajo.
+   MARCA HIDROGREEN
+   Colores tomados del logo (LOGO Hidrogreen chomba):
+     Verde Hidrogreen  #2C5A3E   (principal)
+     Verde claro       #E2EDDA   (logo sobre la banda, fondos suaves)
+     Negro de marca    #231F20   (texto)
+   Para cambiar la paleta hay que editar los 3 bloques de abajo:
+   tema claro (:root), tema oscuro automático y tema oscuro manual.
+   Tipografías: --font-display (títulos) y --font-body (texto).
+   Concepto visual: la gota del logo como motivo, banda verde de marca,
+   medidores que muestran dónde estás y a dónde hay que llegar.
+   ============================================================ */
+:root{
+  --bg:#f0f2e8; --surface:#ffffff; --fg:#1c231d; --muted:#56635a; --line:#d8dfcc;
+  --accent:#1e4d2b; --accent-fg:#ffffff; --accent-soft:#e2edda;
+  --band:#1e4d2b; --band-2:#163a20; --band-fg:#e2edda;
+  --shadow:0 1px 2px rgba(20,50,30,.06),0 10px 28px rgba(20,50,30,.09);
+  --b1:#1e4d2b; --b1-soft:#e2edda;
+  --b2:#4f6600; --b2-soft:#eef5d2;
+  --b3:#8b1a1a; --b3-soft:#f6e1df;
+  --ok:#11683f; --ok-soft:#dcf3e5; --warn:#8a4f05; --warn-soft:#fdeccf; --bad:#a3213f; --bad-soft:#f9dde3;
+  --cta-bg:#1e4d2b; --cta-fg:#ffffff; --goal-bg:#1e4d2b; --goal-fg:#ffffff; --goal-lbl:#cfe3d3;
+  --s1:#d9e8a0; --s2:#a9cf9a; --s3:#eccf7a; --s4:#e3a7a7; --s5:#c97b7b; --s6:#c4bce0; --on-s:#1b2a20; /* colores por etapa de cultivo */
+  --field:#7d8a80;
+  --ph-bg:#fbefc9; --ph-line:#d4a017; --ph-title:#6b4e00; --ph-pill:#d4a017; --ph-pill-fg:#2a1f00;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1812; --surface:#14261c; --fg:#e8f0e4; --muted:#9db3a3; --line:#25402f;
+    --accent:#8fc9a3; --accent-fg:#0e1b14; --accent-soft:#1d3a2a;
+    --band:#15301f; --band-2:#0f2518; --band-fg:#e2edda;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+    --cta-bg:#63d89f; --cta-fg:#04170d; --goal-bg:#e2edda; --goal-fg:#10241a; --goal-lbl:#3a5a46;
+    --b1:#8fd17a; --b1-soft:#16301a; --b2:#c4e03a; --b2-soft:#2b3210; --b3:#f08a8a; --b3-soft:#3b1616;
+    --ok:#5ad696; --ok-soft:#12372a; --warn:#f0b35a; --warn-soft:#3b2a0f; --bad:#ff8aa0; --bad-soft:#3d1620;
+    --field:#5f7d68;
+    --ph-bg:#2e2510; --ph-line:#d4a017; --ph-title:#f0c75a; --ph-pill:#d4a017; --ph-pill-fg:#2a1f00;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1812; --surface:#14261c; --fg:#e8f0e4; --muted:#9db3a3; --line:#25402f;
+  --accent:#8fc9a3; --accent-fg:#0e1b14; --accent-soft:#1d3a2a;
+  --band:#15301f; --band-2:#0f2518; --band-fg:#e2edda;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+  --cta-bg:#63d89f; --cta-fg:#04170d; --goal-bg:#e2edda; --goal-fg:#10241a; --goal-lbl:#3a5a46;
+  --b1:#8fd17a; --b1-soft:#16301a; --b2:#c4e03a; --b2-soft:#2b3210; --b3:#f08a8a; --b3-soft:#3b1616;
+  --ok:#5ad696; --ok-soft:#12372a; --warn:#f0b35a; --warn-soft:#3b2a0f; --bad:#ff8aa0; --bad-soft:#3d1620;
+  --field:#5f7d68;
+  --ph-bg:#2e2510; --ph-line:#d4a017; --ph-title:#f0c75a; --ph-pill:#d4a017; --ph-pill-fg:#2a1f00;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--band)}
+.in{max-width:720px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- Banda de marca ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--band),var(--band-2));color:var(--band-fg);padding:20px 0 26px}
+.hero::after{content:"";position:absolute;right:-30px;bottom:-46px;width:190px;height:228px;opacity:.07;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='%23e2edda' d='M50 4C50 4 10 50 10 76a40 40 0 0 0 80 0C90 50 50 4 50 4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero .in{position:relative;z-index:1}
+/* logo a la derecha, a la altura del título; en pantallas angostas vuelve arriba */
+@media(min-width:560px){
+  .hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t l" "b l";column-gap:24px;align-items:center}
+  .hero h1{grid-area:t}.hero .bases-line{grid-area:b}
+  .hero .logo{grid-area:l;margin:0;height:44px}
+  .compact .hero .logo{height:30px;margin:0}
+}
+.logo{display:block;height:38px;width:auto;margin-bottom:18px}
+.hero h1{font:700 30px/1.1 var(--font-display);letter-spacing:-.01em;margin:0 0 8px}
+.bases-line{margin:0;font-size:13.5px;opacity:.92;display:flex;flex-wrap:wrap;gap:4px 14px}
+.bases-line span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.bases-line i{width:9px;height:9px;border-radius:50%}
+
+/* ---------- Pasos ---------- */
+.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.steps ol{list-style:none;margin:0;padding:12px 0 10px;display:grid;grid-template-columns:repeat(3,1fr)}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;line-height:1.2;color:var(--muted);font-weight:600;padding-inline:4px}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:13px;left:calc(50% + 20px);width:calc(100% - 40px);height:3px;border-radius:3px;background:var(--line)}
+.steps li.done:not(:last-child)::after{background:var(--accent)}
+.node{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--font-display);border:2px solid var(--line);background:var(--surface);color:var(--muted);transition:background .25s,border-color .25s,color .25s}
+.steps li.cur{color:var(--fg)}
+.steps li.cur .node{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);box-shadow:0 0 0 4px var(--accent-soft)}
+.steps li.done .node{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Tarjetas ---------- */
+main.in{padding-block:22px 28px}
+.card{background:var(--surface);border-radius:22px;padding:24px 22px;box-shadow:var(--shadow);animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font:700 27px/1.15 var(--font-display);letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.h3{font:700 19px var(--font-display);margin:26px 0 10px}
+.lead{color:var(--muted);margin:0 0 22px}
+.field{margin-bottom:22px}
+label.l{display:block;font-weight:600;margin-bottom:8px}
+.hint{color:var(--muted);font-size:14px;margin:7px 0 0}
+.inwrap{position:relative}
+input[type=text]{width:100%;font:600 22px var(--font-body);font-variant-numeric:tabular-nums;padding:14px 76px 14px 16px;border-radius:14px;border:2px solid var(--field);background:var(--bg);color:var(--fg);min-height:58px}
+input[type=text]::placeholder{font-weight:500;color:var(--muted);opacity:.8}
+.suf{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:600;font-size:14px;color:var(--muted);pointer-events:none}
+input:focus-visible,button:focus-visible,.tick:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+input[type=text]:focus{border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--bg);border:2px solid var(--field);border-radius:15px;padding:4px}
+.seg button{font:inherit;font-weight:600;font-size:15.5px;line-height:1.2;border:0;background:transparent;color:var(--muted);border-radius:11px;padding:11px 8px;min-height:50px;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);font-weight:700;box-shadow:0 0 0 2.5px var(--accent) inset,0 2px 8px rgba(0,0,0,.12)}
+.seg button[aria-pressed="true"]::before{content:"✓ ";color:var(--accent);font-weight:800}
+.weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.weeks button{width:100%;min-width:0;height:54px;border-radius:14px;border:3px solid transparent;font:700 19px var(--font-display);color:var(--on-s);cursor:pointer;transition:transform .15s,box-shadow .2s}
+.weeks button:hover{transform:translateY(-1px)}
+.weeks button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 3px var(--surface) inset}
+.wk-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13.5px}
+@media(max-width:380px){.weeks{grid-template-columns:repeat(4,1fr)}}
+.wk-leg span{display:flex;align-items:center;gap:8px;line-height:1.25}
+.wk-leg i{width:14px;height:14px;border-radius:5px;flex:none}
+.wk-cap{margin:12px 0 10px;font-size:16px}
+.wk-cap b{font-family:var(--font-display);font-size:18px}
+.ratio-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:3px}
+.ratio-bar i{display:block;min-width:4px}
+.ratio-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-size:13px;color:var(--muted)}
+.ratio-leg span{display:inline-flex;align-items:center;gap:6px}
+.ratio-leg i{width:9px;height:9px;border-radius:50%}
+.b1c{background:var(--b1)} .b2c{background:var(--b2)} .b3c{background:var(--b3)}
+.btn{font:inherit;font-weight:800;font-size:18.5px;letter-spacing:.005em;border:0;border-radius:16px;padding:17px 22px;min-height:58px;cursor:pointer;width:100%;background:var(--cta-bg);color:var(--cta-fg);box-shadow:0 6px 16px rgba(20,50,30,.22);transition:transform .1s,box-shadow .2s}
+.btn:hover{box-shadow:0 8px 20px rgba(20,50,30,.28)}
+.btn:active{transform:translateY(1px)}
+.link{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:12px 4px;min-height:44px}
+.btn.secondary{background:var(--surface);color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+#alertMain{scroll-margin-top:100px;margin-bottom:12px}
+.actions{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.err,.status{border-radius:14px;padding:13px 15px;margin:0 0 18px}
+.err{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.status{font-weight:600}
+.status.ok{background:var(--ok-soft);color:var(--ok);--k:var(--ok)}
+.status.warn{background:var(--warn-soft);color:var(--warn);--k:var(--warn)}
+.status.bad{background:var(--bad-soft);color:var(--bad);--k:var(--bad)}
+.status.big{display:flex;gap:14px;align-items:flex-start}
+.status strong{display:block;font:700 21px var(--font-display);margin-bottom:2px}
+.ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--k);color:var(--accent-fg);display:grid;place-items:center;font:800 19px var(--font-display);animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Bases ---------- */
+.bases{display:grid;gap:12px;margin:0 0 20px}
+.tick{display:flex;align-items:center;gap:14px;padding:16px 18px 16px 14px;border-radius:18px;cursor:pointer;position:relative;border:2px solid transparent;transition:border-color .2s}
+.tick input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.tick.b1{background:var(--b1-soft);--c:var(--b1)} .tick.b2{background:var(--b2-soft);--c:var(--b2)} .tick.b3{background:var(--b3-soft);--c:var(--b3)}
+.tick:has(input:checked){border-color:var(--c)}
+.drop{flex:none;width:38px;height:46px}
+.drop path.d{fill:var(--surface);stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;transition:fill .25s}
+.drop path.ck{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s .08s}
+.tick input:checked ~ .drop path.d{fill:var(--c)}
+.tick input:checked ~ .drop path.ck{stroke-dashoffset:0}
+.info{flex:1;min-width:0}
+.eb{display:block;font-size:13px;font-weight:700;color:var(--c);line-height:1.2}
+.nm{display:block;font:700 21px/1.2 var(--font-display)}
+.sub{font-size:13.5px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.tick input:checked ~ .info .nm{opacity:.6}
+.qty{font:800 38px/1 var(--font-display);font-variant-numeric:tabular-nums;color:var(--c);white-space:nowrap;text-align:right;letter-spacing:-.02em}
+.qty small{font:700 16px var(--font-body);color:var(--fg);margin-left:4px;letter-spacing:0}
+.mix{display:flex;align-items:center;gap:12px;padding:2px 2px;margin-bottom:22px} /* aviso, no botón: sin fondo */
+.mix b{display:block;line-height:1.3}
+.mix span{font-size:14px;color:var(--muted)}
+.mix svg{flex:none;width:34px;height:34px;stroke:var(--accent);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}} /* las flechas del ícono indican giro antihorario */
+.measure{border-top:2px solid var(--line);padding-top:22px}
+
+/* ---------- Medidores ---------- */
+.gauge{padding:36px 12px 0}
+.g-track{position:relative;height:14px;border-radius:99px;background:var(--line)}
+.g-track.tall{height:24px}
+.g-band{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:99px;opacity:.92}
+.g-band.line{width:4px!important;transform:translateX(-2px);top:-6px;bottom:-6px}
+.mk{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:3px;background:var(--muted)}
+.mk.m{width:6px;margin-left:-3px;background:var(--c)}
+.mk.ok{--c:var(--ok)} .mk.warn{--c:var(--warn)} .mk.bad{--c:var(--bad)}
+.mk b{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:var(--c);color:var(--accent-fg);font:700 13px var(--font-body);padding:3px 9px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk b::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--c)}
+.g-end{position:absolute;top:50%;transform:translateY(-50%);font:700 11.5px var(--font-body);color:var(--muted);letter-spacing:.02em}
+.g-end.l{left:10px} .g-end.r{right:10px}
+.g-ticks{position:relative;height:18px;margin-top:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.g-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:13px;color:var(--muted)}
+.g-legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;flex:none}
+.sw.w{width:4px;height:14px;border-radius:2px;background:var(--muted)}
+.sw.b{width:16px;height:8px;border-radius:99px;background:var(--accent)}
+.sw.ok,.sw.warn,.sw.bad{width:10px;height:10px;border-radius:50%}
+.sw.ok{background:var(--ok)} .sw.warn{background:var(--warn)} .sw.bad{background:var(--bad)}
+.gauge-wrap{background:var(--bg);border-radius:18px;padding:0 14px 14px;margin:2px 0 20px}
+
+/* ---------- pH y resumen ---------- */
+.recap{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:0}
+.recap li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.recap li span:first-child{color:var(--muted)} .recap li b{text-align:right}
+
+/* ---------- Valores objetivo (siempre visibles) ---------- */
+.goal{position:sticky;bottom:0;z-index:8;background:var(--goal-bg);color:var(--goal-fg);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+.goal .in{display:flex;justify-content:space-between;gap:14px;padding-block:11px}
+.gi{display:flex;flex-direction:column;gap:1px;min-width:0}
+.gi span{font-size:13px;font-weight:600;color:var(--goal-lbl)}
+.gi b{font:800 16px var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.ferr{color:var(--bad);font-size:14.5px;font-weight:600;margin:7px 0 0}
+input[aria-invalid="true"],input[aria-invalid="true"]:focus{border-color:var(--bad)}
+.ferr:not([hidden]) + .wk-cap span{display:none}
+.weeks.invalid{outline:2px solid var(--bad);outline-offset:4px;border-radius:14px}
+.compact .hero{padding:12px 0 14px}.compact .logo{height:26px;margin-bottom:6px}.compact .hero h1{font-size:21px;margin:0}.compact .bases-line{display:none}
+.nw{white-space:nowrap}
+.tip{font-size:14.5px;color:var(--muted);margin:-6px 0 14px}
+.confirm{background:var(--warn-soft);color:var(--fg);border-radius:14px;padding:14px 15px;margin-top:6px}
+.confirm p{margin:0 0 10px;font-weight:600}
+.confirm .row{display:flex;gap:8px;flex-wrap:wrap}
+.confirm .btn{width:auto;flex:1;min-height:48px;padding:12px 16px;font-size:16px}
+.phbox{background:var(--ph-bg);border:2px solid var(--ph-line);border-radius:16px;padding:16px 18px;margin:0 0 22px}
+.phbox h3{font:700 22px var(--font-display);margin:0 0 6px;color:var(--ph-title)}
+.phbox .nw{display:inline-block;background:var(--ph-pill);color:var(--ph-pill-fg);font:800 22px var(--font-body);padding:4px 14px;border-radius:99px;margin-top:6px}
+.phbox ol{margin:6px 0 0;padding-left:20px}.phbox li{margin:4px 0}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin:18px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="hero"><div class="in">
+  <img class="logo" alt="Hidrogreen" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMyMS4xNSAyMDIuNzAgMTk5LjE4IDU1LjUwIj48cGF0aCBmaWxsPSIjRTJFRERBIiBkPSJNIDQwMC41MDM5MDYgMjQwLjY2MDE1NiBDIDM5OC4zMTY0MDYgMjQwLjY3OTY4OCAzOTYuNTU4NTk0IDIzOC45NjA5MzggMzk2LjQ4ODI4MSAyMzYuNzczNDM4IEMgMzk2LjQxMDE1NiAyMzQuMzg2NzE5IDM5OC4wODU5MzggMjMyLjYyMTA5NCA0MDAuMzU1NDY5IDIzMi41NzAzMTIgQyA0MDIuNTUwNzgxIDIzMi41MTk1MzEgNDA0LjM4MjgxMiAyMzQuMzEyNSA0MDQuNDMzNTk0IDIzNi41MDM5MDYgQyA0MDQuNDg0Mzc1IDIzOC44MTI1IDQwMi44NTkzNzUgMjQwLjYzNjcxOSA0MDAuNTAzOTA2IDI0MC42NjAxNTYgTSA0MDQuNDMzNTk0IDIzMC4xNTYyNSBDIDQwMy4xNTYyNSAyMjkuMjM0Mzc1IDQwMS43MzgyODEgMjI4Ljg3ODkwNiA0MDAuMjQ2MDk0IDIyOC44Nzg5MDYgQyAzOTYuMDYyNSAyMjguODc4OTA2IDM5Mi41MTE3MTkgMjMyLjM1NTQ2OSAzOTIuNTExNzE5IDIzNi42MTMyODEgQyAzOTIuNTExNzE5IDI0MS4yODEyNSAzOTUuOTI1NzgxIDI0NC40MTc5NjkgNDAwLjYyMTA5NCAyNDQuMzQ3NjU2IEMgNDA0LjkwMjM0NCAyNDQuMjc3MzQ0IDQwOC40MDYyNSAyNDAuNjQ4NDM4IDQwOC40MDYyNSAyMzYuMzY3MTg4IEwgNDA4LjQwNjI1IDIxOC4xNjQwNjIgTCA0MDQuNDMzNTk0IDIxOC4xNjQwNjIgWiBNIDQwNC40MzM1OTQgMjMwLjE1NjI1ICIvPjxwYXRoIGZpbGw9IiNFMkVEREEiIGQ9Ik0gNDEwLjU4MjAzMSAyMzQuNzY5NTMxIEwgNDEwLjU4MjAzMSAyNDMuOTkyMTg4IEwgNDE0LjU1NDY4OCAyNDMuOTkyMTg4IEwgNDE0LjU1NDY4OCAyMzQuNzY5NTMxIEMgNDE0LjU1NDY4OCAyMzMuNjMyODEyIDQxNS4zMzU5MzggMjMyLjkyMTg3NSA0MTYuNDAyMzQ0IDIzMi45MjE4NzUgTCA0MTcuNTM1MTU2IDIzMi45MjE4NzUgTCA0MTcuNTM1MTU2IDIyOS4yMzQzNzUgTCA0MTYuMTEzMjgxIDIyOS4yMzQzNzUgQyA0MTIuOTIxODc1IDIyOS4yMzQzNzUgNDEwLjU4MjAzMSAyMzEuNTAzOTA2IDQxMC41ODIwMzEgMjM0Ljc2OTUzMSAiLz48cGF0aCBmaWxsPSIjRTJFRERBIiBkPSJNIDQyOS4wNTg1OTQgMjM4LjY2Nzk2OSBDIDQyOC4zNzg5MDYgMjQyLjYyMTA5NCA0MjMuMzIwMzEyIDI0Mi42MjEwOTQgNDIyLjY0MDYyNSAyMzguNjY3OTY5IEMgNDIyLjYwNTQ2OSAyMzguNDcyNjU2IDQyMi41ODU5MzggMjM3Ljg0Mzc1IDQyMi41ODU5MzggMjM3LjY2Nzk2OSBDIDQyMi41ODU5MzggMjM1LjY4NzUgNDI0Ljk0NTMxMiAyMzIuNTIzNDM4IDQyNS42NTIzNDQgMjMxLjQ5MjE4OCBDIDQyNS43NSAyMzEuMzQ3NjU2IDQyNS45NDUzMTIgMjMxLjM0NzY1NiA0MjYuMDQ2ODc1IDIzMS40OTIxODggQyA0MjYuNzUgMjMyLjUyMzQzOCA0MjkuMTA5Mzc1IDIzNS42ODc1IDQyOS4xMDkzNzUgMjM3LjY2Nzk2OSBDIDQyOS4xMDkzNzUgMjM3Ljg0Mzc1IDQyOS4wOTM3NSAyMzguNDcyNjU2IDQyOS4wNTg1OTQgMjM4LjY2Nzk2OSBNIDQyNS43Njk1MzEgMjI4Ljg3ODkwNiBDIDQyMS40MjE4NzUgMjI4LjkxMDE1NiA0MTcuODI4MTI1IDIzMi40Mjk2ODggNDE3LjkwMjM0NCAyMzYuNzc3MzQ0IEMgNDE3Ljk4MDQ2OSAyNDEuMzI0MjE5IDQyMS4zMjgxMjUgMjQ0LjM4MjgxMiA0MjUuOTI1NzgxIDI0NC4zNDc2NTYgQyA0MzAuMjczNDM4IDI0NC4zMTI1IDQzMy44NjcxODggMjQwLjc5Njg3NSA0MzMuNzkyOTY5IDIzNi40NTMxMjUgQyA0MzMuNzE4NzUgMjMxLjkwMjM0NCA0MzAuMzY3MTg4IDIyOC44NDM3NSA0MjUuNzY5NTMxIDIyOC44Nzg5MDYgIi8+PHBhdGggZmlsbD0iI0UyRUREQSIgZD0iTSA0NjIuNjM2NzE5IDIzNC43Njk1MzEgTCA0NjIuNjM2NzE5IDI0My45OTIxODggTCA0NjYuNjEzMjgxIDI0My45OTIxODggTCA0NjYuNjEzMjgxIDIzNC43Njk1MzEgQyA0NjYuNjEzMjgxIDIzMy42MzI4MTIgNDY3LjM5NDUzMSAyMzIuOTIxODc1IDQ2OC40NTcwMzEgMjMyLjkyMTg3NSBMIDQ2OS41OTM3NSAyMzIuOTIxODc1IEwgNDY5LjU5Mzc1IDIyOS4yMzQzNzUgTCA0NjguMTc1NzgxIDIyOS4yMzQzNzUgQyA0NjQuOTgwNDY5IDIyOS4yMzQzNzUgNDYyLjYzNjcxOSAyMzEuNTAzOTA2IDQ2Mi42MzY3MTkgMjM0Ljc2OTUzMSAiLz48cGF0aCBmaWxsPSIjRTJFRERBIiBkPSJNIDQ3My44MTY0MDYgMjM0LjkxMDE1NiBDIDQ3NC4zODY3MTkgMjMzLjI3NzM0NCA0NzUuODA0Njg4IDIzMi4wNzQyMTkgNDc3Ljc5Mjk2OSAyMzIuMDc0MjE5IEMgNDc5Ljg0NzY1NiAyMzIuMDc0MjE5IDQ4MS4yNjk1MzEgMjMzLjIwNzAzMSA0ODEuODM1OTM4IDIzNC45MTAxNTYgWiBNIDQ3Ny44Mzk4NDQgMjI4Ljg3ODkwNiBDIDQ3My40MjU3ODEgMjI4Ljg1OTM3NSA0NjkuNzY5NTMxIDIzMi4zNTkzNzUgNDY5Ljg0Mzc1IDIzNi43NzM0MzggQyA0NjkuOTIxODc1IDI0MS4zMDA3ODEgNDczLjIzNDM3NSAyNDQuMzQ3NjU2IDQ3Ny43OTI5NjkgMjQ0LjM0NzY1NiBDIDQ3OS45MTc5NjkgMjQ0LjM0NzY1NiA0ODEuODM1OTM4IDI0My40OTYwOTQgNDgzLjI1MzkwNiAyNDIuMDc4MTI1IEMgNDgyLjEyODkwNiAyNDAuOTE3OTY5IDQ4MC40Njg3NSAyNDAuNDAyMzQ0IDQ3OC45MDYyNSAyNDAuODE2NDA2IEMgNDc4LjU3NDIxOSAyNDAuOTAyMzQ0IDQ3OC4yMTQ4NDQgMjQwLjk0MTQwNiA0NzcuNzkyOTY5IDI0MC45NDE0MDYgQyA0NzUuODA0Njg4IDI0MC45NDE0MDYgNDc0LjI0MjE4OCAyMzkuNzM4MjgxIDQ3My43NDYwOTQgMjM3Ljk2MDkzOCBMIDQ4NS43MzgyODEgMjM3Ljk2MDkzOCBMIDQ4NS43MzgyODEgMjM2LjYxMzI4MSBDIDQ4NS40NTcwMzEgMjMxLjgwNDY4OCA0ODIuNDI1NzgxIDIyOC44OTg0MzggNDc3LjgzOTg0NCAyMjguODc4OTA2ICIvPjxwYXRoIGZpbGw9IiNFMkVEREEiIGQ9Ik0gNDkwLjc4MTI1IDIzNC45MTAxNTYgQyA0OTEuMzQ3NjU2IDIzMy4yNzczNDQgNDkyLjc2NTYyNSAyMzIuMDc0MjE5IDQ5NC43NTM5MDYgMjMyLjA3NDIxOSBDIDQ5Ni44MTI1IDIzMi4wNzQyMTkgNDk4LjIzMDQ2OSAyMzMuMjA3MDMxIDQ5OC43OTY4NzUgMjM0LjkxMDE1NiBaIE0gNDk0Ljc1MzkwNiAyMjguODc4OTA2IEMgNDkwLjQ5NjA5NCAyMjguODc4OTA2IDQ4Ni44MDQ2ODggMjMyLjM1NTQ2OSA0ODYuODA0Njg4IDIzNi42MTMyODEgQyA0ODYuODA0Njg4IDI0MS4yMjY1NjIgNDkwLjE0MDYyNSAyNDQuMzQ3NjU2IDQ5NC43NTM5MDYgMjQ0LjM0NzY1NiBDIDQ5Ni44ODI4MTIgMjQ0LjM0NzY1NiA0OTguNzk2ODc1IDI0My40OTYwOTQgNTAwLjIxODc1IDI0Mi4wNzgxMjUgQyA0OTkuMDkzNzUgMjQwLjkxNzk2OSA0OTcuNDI5Njg4IDI0MC40MDIzNDQgNDk1Ljg2NzE4OCAyNDAuODE2NDA2IEMgNDk1LjUzNTE1NiAyNDAuOTAyMzQ0IDQ5NS4xNzU3ODEgMjQwLjk0MTQwNiA0OTQuNzUzOTA2IDI0MC45NDE0MDYgQyA0OTIuNzY1NjI1IDI0MC45NDE0MDYgNDkxLjIwNzAzMSAyMzkuNzM4MjgxIDQ5MC43MTA5MzggMjM3Ljk2MDkzOCBMIDUwMi43MDMxMjUgMjM3Ljk2MDkzOCBMIDUwMi43MDMxMjUgMjM2LjYxMzI4MSBDIDUwMi40MTc5NjkgMjMxLjc4OTA2MiA0OTkuMzY3MTg4IDIyOC44Nzg5MDYgNDk0Ljc1MzkwNiAyMjguODc4OTA2ICIvPjxwYXRoIGZpbGw9IiNFMkVEREEiIGQ9Ik0gNTExLjk2MDkzOCAyMjguODc4OTA2IEMgNTA3LjkxNzk2OSAyMjguODc4OTA2IDUwMy45NDE0MDYgMjMyLjAwMzkwNiA1MDMuOTQxNDA2IDIzNi42MTMyODEgTCA1MDMuOTQxNDA2IDI0My45OTIxODggTCA1MDcuOTE3OTY5IDI0My45OTIxODggTCA1MDcuOTE3OTY5IDIzNi42MTMyODEgQyA1MDcuOTE3OTY5IDIzNC4yNzczNDQgNTA5LjYwOTM3NSAyMzIuNTc4MTI1IDUxMS44NzEwOTQgMjMyLjU3MDMxMiBDIDUxNC4wODU5MzggMjMyLjU1ODU5NCA1MTUuODY3MTg4IDIzNC40MDIzNDQgNTE1Ljg2NzE4OCAyMzYuNjE3MTg4IEwgNTE1Ljg2NzE4OCAyNDMuOTkyMTg4IEwgNTE5LjgzNTkzOCAyNDMuOTkyMTg4IEwgNTE5LjgzNTkzOCAyMzYuNjEzMjgxIEMgNTE5LjgzNTkzOCAyMzIuMDAzOTA2IDUxNi41NzQyMTkgMjI4Ljg3ODkwNiA1MTEuOTYwOTM4IDIyOC44Nzg5MDYgIi8+PHBhdGggZmlsbD0iI0UyRUREQSIgZD0iTSA0NjEuNTI3MzQ0IDIzMS4xNjc5NjkgQyA0NjEuMDgyMDMxIDIzMC45NDE0MDYgNDU5LjkzMzU5NCAyMzAuMzYzMjgxIDQ1OS4yOTY4NzUgMjMwLjE0NDUzMSBDIDQ1OC45NjQ4NDQgMjMwLjAyNzM0NCA0NTguNjI1IDIyOS45MjE4NzUgNDU4LjI4MTI1IDIyOS44MzIwMzEgQyA0NTYuNjQwNjI1IDIyOS4zOTA2MjUgNDU0LjkyNTc4MSAyMjkuMjMwNDY5IDQ1My4yMzgyODEgMjI5LjM2NzE4OCBDIDQ1Mi4xODM1OTQgMjI5LjQ1NzAzMSA0NTEuMTQ0NTMxIDIyOS42NTYyNSA0NTAuMTMyODEyIDIyOS45NzY1NjIgQyA0NDkuNTYyNSAyMzAuMTU2MjUgNDQ5LjAwMzkwNiAyMzAuMzcxMDk0IDQ0OC40NDkyMTkgMjMwLjU5Mzc1IEMgNDQ3LjQzMzU5NCAyMzEuMDA3ODEyIDQ0Ni40MjU3ODEgMjMxLjQ0OTIxOSA0NDUuMzc1IDIzMS43NTc4MTIgQyA0NDQuMjMwNDY5IDIzMi4wOTc2NTYgNDQyLjk4ODI4MSAyMzIuMjczNDM4IDQ0MS44MjQyMTkgMjMyLjA3NDIxOSBDIDQ0MS42MjUgMjMyLjA0Mjk2OSA0NDEuNTMxMjUgMjMyLjMxNjQwNiA0NDEuNzAzMTI1IDIzMi40MTc5NjkgQyA0NDMuMTI1IDIzMy4yNDYwOTQgNDQ0LjY0MDYyNSAyMzMuODk0NTMxIDQ0Ni4yMjI2NTYgMjMzLjY5OTIxOSBDIDQ0Ni43MDcwMzEgMjMzLjY0MDYyNSA0NDcuNTM5MDYyIDIzMy4zODY3MTkgNDQ4LjMwNDY4OCAyMzIuOTY4NzUgQyA0NDguMzk4NDM4IDIzMi45MjE4NzUgNDQ4LjQ4NDM3NSAyMzIuODcxMDk0IDQ0OC41NzQyMTkgMjMyLjgxNjQwNiBDIDQ0OC44Mzk4NDQgMjMyLjY1NjI1IDQ0OS4wMTk1MzEgMjMyLjk1MzEyNSA0NDguODcxMDk0IDIzMy4xOTUzMTIgQyA0NDguNjcxODc1IDIzMy41MTU2MjUgNDQ4LjU3NDIxOSAyMzMuODI0MjE5IDQ0OC41ODIwMzEgMjM0LjAzMTI1IEMgNDQ4LjU5NzY1NiAyMzQuMzY3MTg4IDQ0OC43ODkwNjIgMjM0LjY0ODQzOCA0NDkuMDQ2ODc1IDIzNC44NTU0NjkgQyA0NDkuMTkxNDA2IDIzNC45Njg3NSA0NDkuMzU1NDY5IDIzNS4wNjI1IDQ0OS41MjczNDQgMjM1LjEzMjgxMiBDIDQ1MC44NzEwOTQgMjM1LjY3MTg3NSA0NTIuMzk4NDM4IDIzNS40Mzc1IDQ1My43NDIxODggMjM0LjkwMjM0NCBDIDQ1My43ODEyNSAyMzQuODg2NzE5IDQ1My44MTY0MDYgMjM0Ljg3MTA5NCA0NTMuODU1NDY5IDIzNC44NTU0NjkgQyA0NTQuODQ3NjU2IDIzNC40NDUzMTIgNDU1LjU4MjAzMSAyMzMuOTQ1MzEyIDQ1Ni42MDE1NjIgMjMzLjM4MjgxMiBDIDQ1Ni44MjAzMTIgMjMzLjI2MTcxOSA0NTcuMDUwNzgxIDIzMy4xNDA2MjUgNDU3LjI5Njg3NSAyMzMuMDE5NTMxIEwgNDU3LjE3NTc4MSAyMzMuNzQyMTg4IEMgNDU2LjUxNTYyNSAyMzYuMTc1NzgxIDQ1NC45MjU3ODEgMjM4LjI0MjE4OCA0NTIuNzM0Mzc1IDIzOS40Mjk2ODggQyA0NTIuNjc1NzgxIDIzOS40NjQ4NDQgNDUyLjYxNzE4OCAyMzkuNDk2MDk0IDQ1Mi41NTg1OTQgMjM5LjUyNzM0NCBDIDQ1MS4zMzk4NDQgMjQwLjE4MzU5NCA0NDkuOTQ5MjE5IDI0MC41NjI1IDQ0OC40NTMxMjUgMjQwLjU4NTkzOCBDIDQ0Ni4yOTY4NzUgMjQwLjYyMTA5NCA0NDQuMzI0MjE5IDIzOS44ODY3MTkgNDQyLjc1MzkwNiAyMzguNjQ4NDM4IEMgNDQwLjY4MzU5NCAyMzcuMDExNzE5IDQzOS4zMTY0MDYgMjM0LjQ4MDQ2OSA0MzkuMTY3OTY5IDIzMS42NDA2MjUgQyA0MzguODc1IDIyNi4xMzI4MTIgNDQyLjg2NzE4OCAyMjEuNTcwMzEyIDQ0OC4zMDQ2ODggMjIxLjU3MDMxMiBDIDQ0OS43ODkwNjIgMjIxLjU3MDMxMiA0NTEuMTQ0NTMxIDIyMS44OTQ1MzEgNDUyLjMzMjAzMSAyMjIuNDc2NTYyIEMgNDU0LjEyMTA5NCAyMjMuMzUxNTYyIDQ1Ni4yNTc4MTIgMjIzLjA1ODU5NCA0NTcuNjY0MDYyIDIyMS42NTIzNDQgTCA0NTcuNzQ2MDk0IDIyMS41NzAzMTIgQyA0NTUuMzcxMDk0IDIxOS4yNjk1MzEgNDUyLjEyNSAyMTcuNzY5NTMxIDQ0OC4xNTIzNDQgMjE3LjgwODU5NCBDIDQ0MC40NTMxMjUgMjE3Ljg4NjcxOSA0MzQuNDgwNDY5IDIyNC4zMzU5MzggNDM0LjkyMTg3NSAyMzIuMDE5NTMxIEMgNDM1LjM0NzY1NiAyMzkuMzgyODEyIDQ0MC43NSAyNDQuMzQ3NjU2IDQ0OC4zMDQ2ODggMjQ0LjM0NzY1NiBDIDQ1MS4zNTU0NjkgMjQ0LjM0NzY1NiA0NTQuMjAzMTI1IDI0My4yNzczNDQgNDU2LjQ3NjU2MiAyNDEuNDg4MjgxIEMgNDU2LjUzOTA2MiAyNDEuNDM3NSA0NTYuNjAxNTYyIDI0MS4zODY3MTkgNDU2LjY2NDA2MiAyNDEuMzM1OTM4IEMgNDU2Ljc5Mjk2OSAyNDEuMjM0Mzc1IDQ1Ni45MTc5NjkgMjQxLjEyODkwNiA0NTcuMDQyOTY5IDI0MS4wMjM0MzggQyA0NTcuMzI0MjE5IDI0MC43NzczNDQgNDU3LjU5NzY1NiAyNDAuNTE5NTMxIDQ1Ny44NTU0NjkgMjQwLjI1MzkwNiBDIDQ1Ny45MjU3ODEgMjQwLjE4MzU5NCA0NTcuOTk2MDk0IDI0MC4xMDkzNzUgNDU4LjA2MjUgMjQwLjAzOTA2MiBDIDQ1OC4xMzI4MTIgMjM5Ljk2ODc1IDQ1OC4xOTUzMTIgMjM5Ljg5NDUzMSA0NTguMjY1NjI1IDIzOS44MjAzMTIgQyA0NTguMzMyMDMxIDIzOS43NDYwOTQgNDU4LjM5NDUzMSAyMzkuNjcxODc1IDQ1OC40NjA5MzggMjM5LjU5Mzc1IEMgNDU4LjU3MDMxMiAyMzkuNDY0ODQ0IDQ1OC42Nzk2ODggMjM5LjMzMjAzMSA0NTguNzg1MTU2IDIzOS4xOTkyMTkgQyA0NjAuNDc2NTYyIDIzNy4wNzgxMjUgNDYxLjUzMTI1IDIzNC40NTcwMzEgNDYxLjY4NzUgMjMxLjY3MTg3NSBMIDQ2MS42ODc1IDIzMS42NjQwNjIgQyA0NjEuNjg3NSAyMzEuNjY0MDYyIDQ2MS42ODc1IDIzMS42NjAxNTYgNDYxLjY4NzUgMjMxLjY2MDE1NiBMIDQ2MS42OTUzMTIgMjMxLjQ2NDg0NCBDIDQ2MS43MDMxMjUgMjMxLjMzOTg0NCA0NjEuNjM2NzE5IDIzMS4yMjY1NjIgNDYxLjUyNzM0NCAyMzEuMTY3OTY5ICIvPjxwYXRoIGZpbGw9IiNFMkVEREEiIGQ9Ik0gMzgwLjkyOTY4OCAyMTkuMzkwNjI1IEMgMzgwLjE3MTg3NSAyMjAuMTQ4NDM4IDM3OS43MDMxMjUgMjIxLjE5MTQwNiAzNzkuNzAzMTI1IDIyMi4zNDc2NTYgTCAzNzkuNzAzMTI1IDIyOS4yMzQzNzUgTCAzNjUuNDM3NSAyMjkuMjM0Mzc1IEwgMzY1LjQzNzUgMjI5LjExNzE4OCBDIDM2NS40Mzc1IDIyOC4wNTg1OTQgMzY1LjY1MjM0NCAyMjcuMDE1NjI1IDM2Ni4wNDI5NjkgMjI2LjAzMTI1IEMgMzY2LjA4MjAzMSAyMjUuOTM3NSAzNjYuMTE3MTg4IDIyNS44Mzk4NDQgMzY2LjE1MjM0NCAyMjUuNzQyMTg4IEMgMzY2LjgzNTkzOCAyMjMuODgyODEyIDM2Ny4wOTc2NTYgMjIxLjc4MTI1IDM2Ni4zMDg1OTQgMjE5Ljk2MDkzOCBDIDM2Ni4wMzEyNSAyMTkuMzIwMzEyIDM2NS40ODQzNzUgMjE4LjcyNjU2MiAzNjQuNzY1NjI1IDIxOC43MTQ4NDQgQyAzNjQuMzkwNjI1IDIxOC43MDMxMjUgMzYzLjgxMjUgMjE5LjA3ODEyNSAzNjMuMjUzOTA2IDIxOS42Mjg5MDYgQyAzNjMuMDc4MTI1IDIxOS44MDA3ODEgMzYyLjkwMjM0NCAyMTkuOTkyMTg4IDM2Mi43MzgyODEgMjIwLjE5MTQwNiBDIDM2Mi41MzkwNjIgMjIwLjQyOTY4OCAzNjIuMzQ3NjU2IDIyMC41MDM5MDYgMzYyLjI0NjA5NCAyMjAuNDUzMTI1IEMgMzYyLjEyMTA5NCAyMjAuMzg2NzE5IDM2Mi4xMjEwOTQgMjIwLjE0NDUzMSAzNjIuMzkwNjI1IDIxOS43NzczNDQgQyAzNjMuMzgyODEyIDIxOC40MTQwNjIgMzY0LjEyODkwNiAyMTYuNDc2NTYyIDM2NC4yMjY1NjIgMjE1LjQ5NjA5NCBDIDM2NC40MzM1OTQgMjEzLjMyMDMxMiAzNjMuNDg0Mzc1IDIxMS4yNjk1MzEgMzYyLjI5Njg3NSAyMDkuMzU1NDY5IEMgMzYyLjE1NjI1IDIwOS4xMjEwOTQgMzYxLjc3NzM0NCAyMDkuMjYxNzE5IDM2MS44MzIwMzEgMjA5LjUzMTI1IEMgMzYyLjE0ODQzOCAyMTEuMTE3MTg4IDM2MS45NTcwMzEgMjEyLjgyNDIxOSAzNjEuNTM1MTU2IDIxNC40MDYyNSBDIDM2MC45Mzc1IDIxNi42NDQ1MzEgMzU5LjkxMDE1NiAyMTguNzYxNzE5IDM1OS4yNzM0MzggMjIwLjk5MjE4OCBDIDM1OS4yMzQzNzUgMjIxLjExNzE4OCAzNTkuMjAzMTI1IDIyMS4yNDYwOTQgMzU5LjE2Nzk2OSAyMjEuMzcxMDk0IEMgMzU5LjEyODkwNiAyMjEuNTE5NTMxIDM1OS4wODk4NDQgMjIxLjY2Nzk2OSAzNTkuMDU0Njg4IDIyMS44MjAzMTIgQyAzNTguMjUgMjI1LjIyMjY1NiAzNTguNDE0MDYyIDIyOC44NDM3NSAzNTkuNDMzNTk0IDIzMi4yMDcwMzEgQyAzNTkuNTU0Njg4IDIzMi42MDE1NjIgMzU5LjY4NzUgMjMyLjk5NjA5NCAzNTkuODMyMDMxIDIzMy4zODY3MTkgQyAzNjAuMDE1NjI1IDIzMy44ODY3MTkgMzYwLjM2NzE4OCAyMzQuNjQ0NTMxIDM2MC42NzU3ODEgMjM1LjI3NzM0NCBDIDM2MS4wNTA3ODEgMjM2LjA1NDY4OCAzNjEuMjUgMjM2LjkwMjM0NCAzNjEuMjUgMjM3Ljc2NTYyNSBMIDM2MS4yNSAyNDMuOTkyMTg4IEwgMzY1LjQzNzUgMjQzLjk5MjE4OCBMIDM2NS40Mzc1IDIzMi45MjU3ODEgTCAzNzkuNzAzMTI1IDIzMi45MjU3ODEgTCAzNzkuNzAzMTI1IDI0My45OTIxODggTCAzODMuODg2NzE5IDI0My45OTIxODggTCAzODMuODg2NzE5IDIxOC4xNjQwNjIgQyAzODIuNzMwNDY5IDIxOC4xNjQwNjIgMzgxLjY4NzUgMjE4LjYzMjgxMiAzODAuOTI5Njg4IDIxOS4zOTA2MjUgIi8+PHBhdGggZmlsbD0iI0UyRUREQSIgZD0iTSAzODYuNTIzNDM4IDIyOS4xMjg5MDYgTCAzOTAuNTIzNDM4IDIyOS4xMjg5MDYgTCAzOTAuNTIzNDM4IDI0My45OTIxODggTCAzODYuNTIzNDM4IDI0My45OTIxODggWiBNIDM4Ni4wOTM3NSAyMjAuNTkzNzUgQyAzODYuMDkzNzUgMjE5LjIzNDM3NSAzODcuMjM4MjgxIDIxOC4xNjQwNjIgMzg4LjU5Mzc1IDIxOC4xNjQwNjIgQyAzODkuOTUzMTI1IDIxOC4xNjQwNjIgMzkxLjAyMzQzOCAyMTkuMjM0Mzc1IDM5MS4wMjM0MzggMjIwLjU5Mzc1IEMgMzkxLjAyMzQzOCAyMjEuOTQ5MjE5IDM4OS45NTMxMjUgMjIzLjA5Mzc1IDM4OC41OTM3NSAyMjMuMDkzNzUgQyAzODcuMjM4MjgxIDIyMy4wOTM3NSAzODYuMDkzNzUgMjIxLjk0OTIxOSAzODYuMDkzNzUgMjIwLjU5Mzc1ICIvPjxwYXRoIGZpbGw9IiNFMkVEREEiIGQ9Ik0gMzQ1Ljg3ODkwNiAyNDMuNzI2NTYyIEMgMzQ1Ljc0NjA5NCAyNDQuMDQyOTY5IDM0NS4yOTI5NjkgMjQ0LjAxMTcxOSAzNDUuMjE0ODQ0IDI0My42NzU3ODEgQyAzNDQuODk4NDM4IDI0Mi4zOTA2MjUgMzQ0LjU2NjQwNiAyNDAuODc1IDM0My40Njg3NSAyMzguOTM3NSBDIDM0Mi4zNjcxODggMjM3IDM0MS40NTcwMzEgMjM2LjAwNzgxMiAzNDAuNjgzNTk0IDIzNC40MDYyNSBDIDMzOS45MTQwNjIgMjMyLjgwNDY4OCAzMzkuNDgwNDY5IDIzMC45NDE0MDYgMzM5Ljk2NDg0NCAyMjkuMjEwOTM4IEMgMzQwLjEzNjcxOSAyMjguNjA1NDY5IDM0MC41MzkwNjIgMjI4LjAxMTcxOSAzNDEuMTUyMzQ0IDIyNy45MTc5NjkgQyAzNDEuMzkwNjI1IDIyNy44ODY3MTkgMzQxLjc1NzgxMiAyMjcuOTcyNjU2IDM0Mi4xNTYyNSAyMjguMTgzNTk0IEMgMzQyLjQ1MzEyNSAyMjguMzM5ODQ0IDM0Mi43ODUxNTYgMjI4LjA4MjAzMSAzNDIuNTY2NDA2IDIyNy43Njk1MzEgQyAzNDEuODg2NzE5IDIyNi43OTI5NjkgMzQxLjQyMTg3NSAyMjUuNjI1IDM0MS4yODUxNTYgMjI0Ljk2MDkzOCBDIDM0MC44ODY3MTkgMjIzLjAyMzQzOCAzNDEuNDg0Mzc1IDIyMS4wNzAzMTIgMzQyLjI5Njg3NSAyMTkuMjIyNjU2IEMgMzQyLjM5ODQzOCAyMTguOTkyMTg4IDM0Mi43MzA0NjkgMjE5LjA3ODEyNSAzNDIuNzEwOTM4IDIxOS4zMjgxMjUgQyAzNDIuNjA1NDY5IDIyMC43OTI5NjkgMzQyLjk0MTQwNiAyMjIuMzA4NTk0IDM0My40NjA5MzggMjIzLjY4NzUgQyAzNDQuMTk5MjE5IDIyNS42NDQ1MzEgMzQ1LjI4OTA2MiAyMjcuNDQxNDA2IDM0Ni4wNTQ2ODggMjI5LjM3ODkwNiBDIDM0Ny44NTU0NjkgMjMzLjkxNDA2MiAzNDcuNzczNDM4IDIzOS4xOTkyMTkgMzQ1Ljg3ODkwNiAyNDMuNzI2NTYyIE0gMzQwLjczNDM3NSAyNDUuNTg5ODQ0IEMgMzM5Ljg2MzI4MSAyNTAuOTU3MDMxIDMzMy4zNzUgMjUwLjk1NzAzMSAzMzIuNTAzOTA2IDI0NS41ODk4NDQgQyAzMzIuNDU3MDMxIDI0NS4zMjAzMTIgMzMyLjQzMzU5NCAyNDQuNDcyNjU2IDMzMi40MzM1OTQgMjQ0LjIzNDM3NSBDIDMzMi40MzM1OTQgMjQxLjUzOTA2MiAzMzUuNDYwOTM4IDIzNy4yNDYwOTQgMzM2LjM2MzI4MSAyMzUuODM5ODQ0IEMgMzM2LjQ5NjA5NCAyMzUuNjQ0NTMxIDMzNi43NDIxODggMjM1LjY0NDUzMSAzMzYuODcxMDk0IDIzNS44Mzk4NDQgQyAzMzcuNzczNDM4IDIzNy4yNDYwOTQgMzQwLjgwMDc4MSAyNDEuNTM5MDYyIDM0MC44MDA3ODEgMjQ0LjIzNDM3NSBDIDM0MC44MDA3ODEgMjQ0LjQ3MjY1NiAzNDAuNzc3MzQ0IDI0NS4zMjAzMTIgMzQwLjczNDM3NSAyNDUuNTg5ODQ0IE0gMzI3LjY3NTc4MSAyNDIuNjI1IEMgMzI3LjQ5MjE4OCAyNDMuMDg1OTM4IDMyNi45NDE0MDYgMjQzLjA2MjUgMzI2LjgxNjQwNiAyNDIuNTc0MjE5IEMgMzI0Ljk5NjA5NCAyMzUuNjQ0NTMxIDMyNS44OTA2MjUgMjI3Ljk0OTIxOSAzMjkuMzgyODEyIDIyMS44MzU5MzggQyAzMzAuODc1IDIxOS4yMjI2NTYgMzMyLjgwMDc4MSAyMTYuODkwNjI1IDMzNC4yNTM5MDYgMjE0LjI0NjA5NCBDIDMzNS4yNzczNDQgMjEyLjM3NSAzMzYuMDYyNSAyMTAuMjczNDM4IDMzNi4yMDMxMjUgMjA4LjE0NDUzMSBDIDMzNi4yMjY1NjIgMjA3Ljc4NTE1NiAzMzYuNzIyNjU2IDIwNy43MzgyODEgMzM2LjgyMDMxMiAyMDguMDg5ODQ0IEMgMzM3LjYyMTA5NCAyMTAuOTI5Njg4IDMzOC4wODU5MzggMjEzLjg2NzE4OCAzMzcuMTI1IDIxNi41NjI1IEMgMzM2LjY5MTQwNiAyMTcuNzc3MzQ0IDMzNS4xNjAxNTYgMjE5Ljk4ODI4MSAzMzMuNTIzNDM4IDIyMS4zNzUgQyAzMzIuNzEwOTM4IDIyMi4wNjI1IDMzMy4xMTMyODEgMjIyLjUzOTA2MiAzMzMuODA0Njg4IDIyMi4wMTk1MzEgQyAzMzQuOTE3OTY5IDIyMS4xOTE0MDYgMzM2LjEzNjcxOSAyMjAuNjYwMTU2IDMzNi43MjI2NTYgMjIwLjg0Mzc1IEMgMzM3LjU4MjAzMSAyMjEuMTA5Mzc1IDMzOC4wNDY4NzUgMjIyLjA1NDY4OCAzMzguMTcxODc1IDIyMi45Njg3NSBDIDMzOC41MTk1MzEgMjI1LjU1ODU5NCAzMzcuNTE5NTMxIDIyOC4xNDA2MjUgMzM2LjA5Mzc1IDIzMC4yNjk1MzEgQyAzMzQuNjY0MDYyIDIzMi4zOTg0MzggMzMzLjE2MDE1NiAyMzMuNjE3MTg4IDMzMS4xODc1IDIzNi4xNTIzNDQgQyAzMjkuMjE4NzUgMjM4LjY4NzUgMzI4LjM4NjcxOSAyNDAuODQ3NjU2IDMyNy42NzU3ODEgMjQyLjYyNSBNIDMzNy40Mzc1IDIwMy45MDYyNSBDIDMzNi45ODQzNzUgMjAzLjE5OTIxOSAzMzYuMDk3NjU2IDIwMy4xOTkyMTkgMzM1LjY0MDYyNSAyMDMuOTA2MjUgQyAzMzIuNDIxODc1IDIwOC44OTg0MzggMzIxLjY1MjM0NCAyMjQuMTc5Njg4IDMyMS42NTIzNDQgMjMzLjc2NTYyNSBDIDMyMS42NTIzNDQgMjM0LjYwOTM3NSAzMjEuNzM4MjgxIDIzNy42NDQ1MzEgMzIxLjg5NDUzMSAyMzguNTk3NjU2IEMgMzI0Ljk5NjA5NCAyNTcuNjk1MzEyIDM0OC4wODIwMzEgMjU3LjY5NTMxMiAzNTEuMTg3NSAyMzguNTk3NjU2IEMgMzUxLjMzOTg0NCAyMzcuNjQ0NTMxIDM1MS40MjU3ODEgMjM0LjYwOTM3NSAzNTEuNDI1NzgxIDIzMy43NjU2MjUgQyAzNTEuNDI1NzgxIDIyNC4xNzk2ODggMzQwLjY1NjI1IDIwOC44OTg0MzggMzM3LjQzNzUgMjAzLjkwNjI1ICIvPjwvc3ZnPg==">
+  <h1>Calculadora EC/pH</h1>
+  <p class="bases-line"><span><i style="background:#8fd17a"></i>Base 1: Nitromax</span><span><i style="background:#c4e03a"></i>Base 2: Activa</span><span><i style="background:#f08a8a"></i>Base 3: Esencial</span></p>
+</div></header>
+
+<nav class="steps" aria-label="Progreso"><div class="in">
+  <ol>
+    <li data-n="1" class="cur"><span class="node">1</span>Parámetros</li>
+    <li data-n="2"><span class="node">2</span>Dosificación y medición</li>
+    <li data-n="3"><span class="node">3</span>Resultado</li>
+  </ol>
+  <span class="sr" id="pTitle" aria-live="polite">Paso 1 de 3: Parámetros</span>
+</div></nav>
+
+<main class="in">
+<!-- PASO 1 -->
+<section class="card" id="s1">
+  <h2>Parámetros de preparación</h2>
+  <p class="lead">Definí el volumen, la EC del agua y la etapa de cultivo.</p>
+  <p class="err" id="e1" role="alert" hidden></p>
+
+  <div class="field"><label class="l" for="litros">Litros a preparar (L)</label>
+    <div class="inwrap"><input type="text" id="litros" inputmode="decimal" value="" placeholder="Ej. 20" autocomplete="off"><span class="suf">L</span></div><p class="ferr" id="fe-litros" hidden></p></div>
+
+  <div class="row2">
+    <div class="field"><span class="l" style="display:block;font-weight:600;margin-bottom:8px">Unidad de EC del medidor</span>
+      <div class="seg" data-for="ecUnit"><button type="button" data-v="mS">mS/cm</button><button type="button" data-v="uS">µS/cm</button></div>
+      <select id="ecUnit" hidden><option value="mS" selected>mS/cm</option><option value="uS">µS/cm</option></select></div>
+    <div class="field"><label class="l" for="ecAgua">EC del agua (sin nutrientes)</label>
+      <div class="inwrap"><input type="text" id="ecAgua" inputmode="decimal" value="" placeholder="Ej. 0,30" autocomplete="off"><span class="suf usuf">mS/cm</span></div><p class="ferr" id="fe-ecAgua" hidden></p></div>
+  </div>
+  <div class="status warn" id="alertAgua" hidden></div>
+
+  <div class="field"><span class="l" style="display:block;font-weight:600;margin-bottom:8px">Semana / etapa</span>
+    <div class="weeks" id="weeks" role="group" aria-label="Semana de cultivo"></div>
+    <div class="wk-leg" id="wkLeg"></div>
+    <p class="ferr" id="fe-semana" hidden></p>
+    <div class="wk-cap" id="wkCap"></div>
+    <select id="semana" hidden></select></div>
+
+  <div class="field"><span class="l" style="display:block;font-weight:600;margin-bottom:8px">EC objetivo</span>
+    <div class="seg" data-for="ecTargetMode"><button type="button" data-v="mid">Según etapa</button><button type="button" data-v="user">Definido por usuario</button></div>
+    <select id="ecTargetMode" hidden><option value="mid" selected>Según etapa</option><option value="user">Definido por usuario</option></select>
+    <p class="hint" id="modeHint"></p></div>
+  <div class="field" id="ecUserWrap" hidden><label class="l" for="ecUser">EC objetivo definida por usuario</label>
+    <div class="inwrap"><input type="text" id="ecUser" inputmode="decimal" placeholder="Ej. 1,85" autocomplete="off"><span class="suf usuf">mS/cm</span></div><p class="ferr" id="fe-ecUser" hidden></p></div>
+
+  <div class="status ok" id="washNotice" hidden>Semana de lavado: usá solamente agua, sin nutrientes.</div>
+  <div class="status warn" id="washWater" hidden></div>
+  <button class="btn" id="btnInicio">Calcular 1º agregado</button>
+</section>
+
+<!-- PASO 2 (se repite por cada agregado) -->
+<section class="card" id="s2" hidden>
+  <h2 id="doseTitle">Primer agregado</h2>
+  <p class="lead" id="doseNote" hidden></p>
+  <div class="gauge-wrap" id="g2" hidden></div>
+  <p class="tip" id="tickTip">Agregalas de a una y mezclá entre cada una. Tocá cada tarjeta al agregarla.</p>
+  <div class="bases" id="bases"></div>
+  <div class="mix">
+    <svg viewBox="0 0 36 36" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 14a12.5 12.5 0 0 0-22-4"/><path d="M8 4v6h6"/><path d="M6 22a12.5 12.5 0 0 0 22 4"/><path d="M28 32v-6h-6"/></svg>
+    <div><b>Mezclá o recirculá la solución</b><span>Hacelo siempre antes de medir la EC, si no la lectura sale mal.</span></div>
+  </div>
+  <div class="measure">
+        <div class="field"><label class="l" for="ecMedida" id="measureHint"></label>
+      <div class="inwrap"><input type="text" id="ecMedida" inputmode="decimal" placeholder="Ej. 1,25" autocomplete="off"><span class="suf usuf">mS/cm</span></div><p class="ferr" id="e2" role="alert" hidden></p></div>
+    <div class="status warn" id="alertMain" role="status" aria-live="polite" hidden></div>
+    <div class="actions" id="measureActions"><button class="btn" id="btnSiguiente">Verificar EC</button>
+    <button class="link" id="btnFin" hidden>Finalizar preparación</button>
+    <button class="btn" id="btnAdjust" hidden>Continuar ajustando EC</button>
+    <button class="link" id="back2">Volver y modificar parámetros</button>
+    <div class="confirm" id="backConfirm" hidden><p>Volver reinicia el cálculo. No repitas las dosis iniciales sobre una solución que ya tiene nutrientes.</p>
+      <div class="row"><button class="btn" id="backYes">Volver igual</button><button class="btn secondary" id="backNo">Seguir acá</button></div></div></div>
+  </div>
+</section>
+
+<!-- PASO 3 -->
+<section class="card" id="s3" hidden>
+  <h2>Resultado</h2>
+  <div class="status big" id="resStatus" style="margin-top:14px"></div>
+  <div class="gauge-wrap" id="g3" hidden></div>
+  <div class="phbox" id="phBox"><h3>Último paso: ajustá el pH</h3><p id="lead3" style="margin:0"></p>
+    <ol><li>Con la EC ya lista, medí el pH de la solución.</li><li>Si está alto, agregá pH− de a pocas gotas; si está bajo, pH+.</li><li>Mezclá, esperá un minuto y volvé a medir. Repetí hasta quedar dentro del rango.</li></ol></div>
+  <h3 class="h3">Resumen de la preparación</h3>
+  <ul class="recap" id="recap"></ul>
+  <div class="actions"><button class="btn" id="again">Preparar otra solución</button><button class="link" id="copy">Copiar resumen</button></div>
+</section>
+<p class="foot">Calculadora Hidrogreen · Línea Canna · copia de revisión basada en V22</p>
+</main>
+
+<footer class="goal" id="goalBar" aria-label="Valores objetivo" hidden><div class="in">
+  <div class="gi"><span>EC objetivo</span><b id="ecRango">—</b></div>
+  <div class="gi" id="phPill"><span>pH objetivo</span><b id="phRango">—</b></div>
+</div></footer>
+
+<script>
+/* V22: tabla semanal V19 conservada; correcciones acumuladas. */
+/**
+ * PARAMETROS DE SEGURIDAD (sin cambios respecto a la versión original)
+ */
+const EC_WATER_MAX_MS = 0.50;        // 0.50 mS/cm = 500 µS/cm
+const MAX_STEPS = 5;                // máximo de agregados
+const MAX_MULT_PER_STEP = 1.5;      // regla D: solo el segundo agregado
+const EC_USER_MIN_MS = 0.40, EC_USER_MAX_MS = 3.00; // rango aceptado para EC definida por usuario
+const EC_SCALE_MS = 20;             // en mS/cm nada pasa de 20; en µS/cm nada útil baja de 20
+const EC_WASH_MAX_MS = 0.40;        // agua apta para lavado
+
+/**
+ * TABLA SEMANAL (sin cambios respecto a la versión original)
+ * Bases (mL/L): Base 1 Nitromax, Base 2 Activa, Base 3 Esencial
+ * ecTeo se muestra como referencia y se usa en el modo "Definido por usuario".
+ */
+const WEEKS = [
+  { week:1,  phase:"Plántula",                  b1:1.24, b2:0.81, b3:1.68, ecMin:0.9, ecMax:1.1,  phMin:5.7, phMax:5.9, ecTeo:0.97 },
+  { week:2,  phase:"Plántula",                  b1:1.24, b2:0.81, b3:1.68, ecMin:0.9, ecMax:1.1,  phMin:5.7, phMax:5.9, ecTeo:0.97 },
+  { week:3,  phase:"Vegetativo",                b1:2.50, b2:1.87, b3:2.49, ecMin:1.8, ecMax:2.0,  phMin:5.8, phMax:6.0, ecTeo:1.97 },
+  { week:4,  phase:"Vegetativo",                b1:2.50, b2:1.87, b3:2.49, ecMin:1.8, ecMax:2.0,  phMin:5.8, phMax:6.0, ecTeo:1.97 },
+  { week:5,  phase:"Vegetativo fuerte",         b1:2.50, b2:1.87, b3:2.49, ecMin:1.8, ecMax:2.1,  phMin:5.8, phMax:6.0, ecTeo:1.97 },
+  { week:6,  phase:"Prefloración",              b1:2.43, b2:2.18, b3:2.33, ecMin:2.0, ecMax:2.1,  phMin:5.8, phMax:6.0, ecTeo:2.06 },
+  { week:7,  phase:"Floración temprana",        b1:2.39, b2:2.29, b3:2.28, ecMin:2.0, ecMax:2.2,  phMin:5.9, phMax:6.1, ecTeo:2.07 },
+  { week:8,  phase:"Floración plena / engorde", b1:2.34, b2:2.50, b3:2.17, ecMin:2.1, ecMax:2.3,  phMin:5.9, phMax:6.1, ecTeo:2.14 },
+  { week:9,  phase:"Floración plena / engorde", b1:2.34, b2:2.50, b3:2.17, ecMin:2.1, ecMax:2.3,  phMin:5.9, phMax:6.1, ecTeo:2.14 },
+  { week:10, phase:"Maduración / cierre",       b1:1.67, b2:1.84, b3:2.03, ecMin:1.5, ecMax:1.8,  phMin:6.0, phMax:6.2, ecTeo:1.59 },
+  { week:11, phase:"Maduración / cierre",       b1:1.67, b2:1.84, b3:2.03, ecMin:1.5, ecMax:1.8,  phMin:6.0, phMax:6.2, ecTeo:1.59 },
+  { week:12, phase:"Lavado (flush)",            b1:0.00, b2:0.00, b3:0.00, ecMin:0.1, ecMax:0.4,  phMin:5.8, phMax:6.0, ecTeo:0.40 }
+];
+
+const $ = (id) => document.getElementById(id);
+/* Semana elegida (undefined si todavía no se eligió ninguna) */
+function curWeek(){ const v = $("semana").value; return v === "" ? undefined : WEEKS[+v]; }
+function show(el, yes){ el.hidden = !yes; }
+function num(v){ let t=String(v).trim().replace(/\s/g,"");
+  // En µS/cm, "1.200" o "1,200" es separador de miles (así se escribe en Argentina)
+  if ($("ecUnit") && $("ecUnit").value==="uS" && /^[1-9]\d?[.,]\d{3}$/.test(t)) t=t.replace(/[.,]/,"");
+  t=t.replace(",","."); return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)?Number(t):NaN; }
+/* Detecta valores cargados en la otra unidad */
+function scaleError(vUI, what, water){
+  if (!isFinite(vUI) || vUI===0) return "";
+  if (!unitIsUS() && vUI > EC_SCALE_MS) return `${what}: ${fmt(vUI,0)} mS/cm es demasiado alto. ¿Tu medidor marca en µS/cm? Cambiá la unidad arriba.`;
+  // agua destilada u ósmosis puede medir pocos µS/cm enteros; un decimal bajo 20 indica mS/cm
+  if (unitIsUS() && vUI < EC_SCALE_MS && (!water || !Number.isInteger(vUI))) return `${what}: ${fmt(vUI,2)} µS/cm es demasiado bajo. ¿Tu medidor marca en mS/cm? Cambiá la unidad arriba.`;
+  return "";
+}
+function fmt(n, decimals=2){
+  if (!isFinite(n)) return "—";
+  return n.toFixed(decimals).replace(".", ",");
+}
+
+/* ---------- Unidades EC ---------- */
+function unitIsUS(){ return $("ecUnit").value === "uS"; }
+function toMS(val){ return unitIsUS() ? (val/1000) : val; }
+function fromMS(valMS){ return unitIsUS() ? (valMS*1000) : valMS; }
+function fmtEC(valMS){
+  const v = fromMS(valMS);
+  const dec = unitIsUS() ? 0 : 2;
+  return fmt(v, dec) + (unitIsUS() ? " µS/cm" : " mS/cm");
+}
+function fmtRangeEC(minMS, maxMS){
+  const min = fromMS(minMS), max = fromMS(maxMS);
+  const dec = unitIsUS() ? 0 : 1;
+  return `${fmt(min, dec)}–${fmt(max, dec)} ${unitIsUS() ? "µS/cm" : "mS/cm"}`;
+}
+
+/* ---------- Redondeo de dosis (igual que el original) ---------- */
+function roundDose(ml){ return ml < 10 ? Math.round(ml*10)/10 : Math.round(ml); }
+function fmtDoseNum(ml){ return fmt(ml, ml < 10 ? 1 : (Number.isInteger(ml) ? 0 : 1)); }
+function makeDose(dt,f){ return Object.fromEntries(Object.keys(dt).map(k=>[k,roundDose(dt[k]*f)])); }
+// Proyección de las dosis indicadas sobre la proporción de tabla; aproxima el factor real tras redondear.
+function effectiveFactor(dt,dose){ const keys=Object.keys(dt); return keys.reduce((a,k)=>a+dose[k],0)/keys.reduce((a,k)=>a+dt[k],0); }
+function emptyDose(dose){ return Object.values(dose).every(v=>v===0); }
+function addDose(dose){ for(const k of Object.keys(dose)) state.total[k]=Math.round((state.total[k]+dose[k])*10)/10; state.Fsum=effectiveFactor(state.DT,state.total); state.Fprev=effectiveFactor(state.DT,dose); state.lastDose=dose; }
+
+/* ---------- Objetivo de EC ---------- */
+function ecTargetFromMode(w, mode){
+  if (mode === "user"){
+    const ecUserUI = num($("ecUser").value);
+    if (!isFinite(ecUserUI) || ecUserUI <= 0){
+      throw new Error("Ingresá una EC objetivo válida.");
+    }
+    const se = scaleError(ecUserUI, "EC objetivo"); if (se) throw new Error(se);
+    const t = toMS(ecUserUI);
+    if (t < EC_USER_MIN_MS || t > EC_USER_MAX_MS) throw new Error(`La EC objetivo tiene que estar entre ${fmtEC(EC_USER_MIN_MS)} y ${fmtEC(EC_USER_MAX_MS)}.`);
+    return t;
+  }
+  return (w.ecMin + w.ecMax) / 2;
+}
+
+/* ---------- Validación por campo (en el orden de la pantalla) ---------- */
+const FIELDS = ["litros","ecAgua","semana","ecUser"];
+function fieldErr(id, text){
+  const e=$("fe-"+id); if(!e) return;
+  e.textContent=text||""; e.hidden=!text;
+  const inp = id==="semana" ? $("weeks") : $(id);
+  if (id==="semana") inp.classList.toggle("invalid", !!text); else inp.setAttribute("aria-invalid", text ? "true" : "false");
+  if (id!=="semana") { if (text) inp.setAttribute("aria-describedby","fe-"+id); else inp.removeAttribute("aria-describedby"); }
+}
+function validateStep1(){
+  const errs={};
+  const lt=$("litros").value.trim(), L=num(lt);
+  if (lt==="") errs.litros="Cargá los litros del tanque.";
+  else if (!isFinite(L) || L<=0) errs.litros="Ingresá un número mayor a 0, por ejemplo 20.";
+  const at=$("ecAgua").value.trim(), A=num(at);
+  if (at==="") errs.ecAgua="Cargá la EC de tu agua, medida antes de agregar nutrientes.";
+  else if (!isFinite(A) || A<0) errs.ecAgua="Ingresá un número, por ejemplo "+(unitIsUS()?"300":"0,30")+".";
+  else { const se=scaleError(A,"EC del agua",true); if (se) errs.ecAgua=se; }
+  const w=curWeek();
+  if (!w) errs.semana="Elegí la semana de cultivo.";
+  if ($("ecTargetMode").value==="user" && !(w && w.week===12)){
+    try { ecTargetFromMode(w||WEEKS[0],"user"); } catch(e){ errs.ecUser=e.message; }
+  }
+  FIELDS.forEach(f=>fieldErr(f, errs[f]));
+  const first=FIELDS.find(f=>errs[f]);
+  if (first){
+    const el = first==="semana" ? $("weeks") : $(first);
+    el.scrollIntoView({block:"center",behavior:"smooth"});
+    if (first!=="semana") el.focus({preventScroll:true});
+    return false;
+  }
+  return true;
+}
+
+/* ---------- Estado del proceso ---------- */
+function freshState(){
+  return { step:0, ecWaterMS:0, ecTargetMS:0, ecMinMS:0, ecMaxMS:0, mode:"mid", Fprev:0, Fsum:0, previousMS:0, lastMeasMS:null, retry:false, pending:null, total:{b1:0,b2:0,b3:0},
+           lastDose:{b1:0,b2:0,b3:0}, DT:{b1:0,b2:0,b3:0} };
+}
+let state = freshState();
+
+function resetAll(){
+  state = freshState();
+  if ($("backConfirm")) show($("backConfirm"), false);
+  if ($("copy")) $("copy").textContent="Copiar resumen";
+  $("ecMedida").value = "";
+  show($("alertMain"), false);
+  show($("e1"), false);
+  show($("e2"), false);
+}
+
+/* ---------- Medidores (visual) ---------- */
+function renderScale(el, c){
+  const span = c.max - c.min;
+  const pc = v => Math.max(0, Math.min(100, (v - c.min) / span * 100));
+  let h = `<div class="g-track${c.tall ? " tall" : ""}">`;
+  if (c.lo != null){
+    const l = pc(c.lo), r = pc(c.hi);
+    h += `<i class="g-band${(c.hi - c.lo) < 1e-9 ? " line" : ""}" style="left:${l}%;width:${Math.max(r - l, 0)}%"></i>`;
+  }
+  if (c.endL) h += `<span class="g-end l">${c.endL}</span><span class="g-end r">${c.endR}</span>`;
+  (c.marks || []).forEach(m => {
+    h += `<i class="mk ${m.cls}" style="left:${pc(m.v)}%">${m.bubble ? `<b>${m.bubble}</b>` : ""}</i>`;
+  });
+  h += `</div><div class="g-ticks">` + c.ticks.map((t, i) => `<span style="left:${pc(t.v)}%;${i === 0 ? "transform:none" : (i === c.ticks.length - 1 ? "transform:translateX(-100%)" : "")}">${t.t}</span>`).join("") + `</div>`;
+  if (c.legend) h += `<div class="g-legend">` + c.legend.map(l => `<span><i class="sw ${l[0]}"></i>${l[1]}</span>`).join("") + `</div>`;
+  el.innerHTML = h;
+}
+function ecClass(m, lo, hi){
+  if (hi - lo < 1e-9) return Math.abs(m - lo) <= lo * 0.03 ? "ok" : (m < lo ? "warn" : "bad");
+  return m < lo ? "warn" : (m > hi ? "bad" : "ok");
+}
+/* ---------- Interfaz de la etapa ---------- */
+function toggleEcUser(){
+  const isUser = $("ecTargetMode").value === "user";
+  show($("ecUserWrap"), isUser);
+  $("modeHint").textContent = isUser
+    ? "Cargá tu EC objetivo. Se mantienen las proporciones entre bases de la semana elegida."
+    : "La calculadora apunta al punto medio del rango de EC de la semana elegida.";
+}
+
+function syncUI(){
+  const w = curWeek();
+  document.querySelectorAll(".seg").forEach(sg => {
+    const sel = $(sg.dataset.for);
+    sg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === sel.value)));
+  });
+  const u = unitIsUS() ? "µS/cm" : "mS/cm";
+  document.querySelectorAll(".usuf").forEach(e => e.textContent = u);
+  const us = unitIsUS();
+  $("ecAgua").placeholder = us ? "Ej. 300" : "Ej. 0,30";
+  $("ecUser").placeholder = us ? "Ej. 1850" : "Ej. 1,85";
+  $("ecMedida").placeholder = us ? "Ej. 1250" : "Ej. 1,25";
+  document.querySelectorAll("#weeks button").forEach(b => b.setAttribute("aria-pressed", String($("semana").value !== "" && +b.dataset.i === +$("semana").value)));
+  $("wkCap").innerHTML = w ? `<b>Semana ${w.week}</b> — ${w.phase}` : `<span style="color:var(--muted)">Elegí la semana de cultivo para continuar.</span>`;
+}
+
+function hydrateWeekUI(){
+  const w = curWeek();
+  const mode = $("ecTargetMode").value;
+
+  show($("goalBar"), !!w);
+  const wash=!!w && w.week===12;
+  show($("washNotice"),wash);
+  show($("btnInicio"),!wash);
+  show($("ecUserWrap"),!wash && mode==="user");
+  show($("ecTargetMode").parentElement,!wash);
+  if (w){
+    if (mode === "user" && !wash){
+      const ecUserUI = num($("ecUser").value);
+      $("ecRango").textContent = (isFinite(ecUserUI) && ecUserUI > 0 && !scaleError(ecUserUI,"")) ? fmtEC(toMS(ecUserUI)) : "Cargá la EC";
+    } else {
+      $("ecRango").textContent = fmtRangeEC(w.ecMin, w.ecMax);
+    }
+    $("phRango").textContent = `${fmt(w.phMin,1)}–${fmt(w.phMax,1)}`;
+  }
+
+  const ecWaterUI = num($("ecAgua").value), ecWaterMS = toMS(ecWaterUI);
+  const alert = $("alertAgua");
+  const se = scaleError(ecWaterUI, "EC del agua", true);
+  const washBad = wash && isFinite(ecWaterMS) && ecWaterMS > EC_WASH_MAX_MS && !se;
+  $("washWater").textContent = washBad ? `Tu agua mide ${fmtEC(ecWaterMS)}. Para lavar conviene agua de hasta ${fmtEC(EC_WASH_MAX_MS)} (ósmosis o destilada).` : "";
+  show($("washWater"), washBad);
+  if ($("ecAgua").value.trim()!=="") fieldErr("ecAgua", se);
+  if (se){ show(alert, false); }
+  else if (isFinite(ecWaterMS) && ecWaterMS > EC_WATER_MAX_MS){
+    alert.textContent = `Se recomienda utilizar agua con una EC de hasta ${fmtEC(EC_WATER_MAX_MS)} para obtener un mejor equilibrio nutricional.`;
+    show(alert, true);
+  } else {
+    show(alert, false);
+  }
+  syncUI();
+}
+
+/* ---------- Navegación ---------- */
+const NAMES = ["Parámetros", "Dosificación y medición", "Resultado"];
+function goStep(n){
+  for (let i=1;i<=3;i++) $("s"+i).hidden = (i !== n);
+  document.querySelectorAll(".steps li").forEach(li => {
+    const k = +li.dataset.n;
+    li.className = k === n ? "cur" : (k < n ? "done" : "");
+    li.querySelector(".node").textContent = k < n ? "✓" : String(k);
+  });
+  $("pTitle").textContent = `Paso ${n} de 3: ${NAMES[n-1]}`;
+  document.body.classList.toggle("compact", n > 1);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function msg(id, text){ const e=$(id); e.hidden=!text; e.textContent=text||""; if(text) e.scrollIntoView({block:"center",behavior:"smooth"}); }
+function gauge(el, m){
+  if (m==null){ show(el,false); return; }
+  const lo=state.ecMinMS, hi=state.ecMaxMS, top=Math.max(hi*1.25, m*1.08), bot=Math.min(state.ecWaterMS, m)*0.9;
+  const cls=ecClass(m,lo,hi);
+  renderScale(el,{min:bot,max:top,lo,hi,tall:false,
+    marks:[{v:state.ecWaterMS,cls:""},{v:m,cls:"m "+cls,bubble:"Medido "+fmtEC(m)}],
+    ticks:[{v:bot,t:""},{v:(lo+hi)/2,t:"Objetivo "+(hi-lo<1e-9?fmtEC(lo):fmtRangeEC(lo,hi))},{v:top,t:""}],
+    legend:[["w","Agua"],["b","Rango objetivo"],[cls,cls==="ok"?"En rango":cls==="warn"?"Por debajo":"Por encima"]]});
+  el.innerHTML = `<div class="gauge">${el.innerHTML}</div>`;
+  show(el,true);
+}
+
+/* ---------- Paneles ---------- */
+function baseCards(dose){
+  const w = curWeek();
+  const items = [["b1","Base 1 · Nitromax",dose.b1,w.b1],["b2","Base 2 · Activa",dose.b2,w.b2],["b3","Base 3 · Esencial",dose.b3,w.b3]];
+  $("bases").innerHTML = items.map(it =>
+    `<label class="tick ${it[0]}"><input type="checkbox">` +
+    `<svg class="drop" viewBox="0 0 38 46" aria-hidden="true"><path class="d" d="M19 3C19 3 5 18 5 28.5a14 14 0 0 0 28 0C33 18 19 3 19 3z"/><path class="ck" d="M12.5 29l5 5 8.5-10"/></svg>` +
+    `<span class="info"><span class="eb">${it[1].split(" · ")[0]}</span><span class="nm">${it[1].split(" · ")[1]}</span></span>` +
+    `<span class="qty">${fmtDoseNum(it[2])}<small>mL</small></span></label>`).join("");
+}
+
+function setDosePanel(title, dose, note){
+  $("doseTitle").textContent = title;
+  baseCards(dose);
+  const noDose = dose.b1 === 0 && dose.b2 === 0 && dose.b3 === 0;
+  const first = state.step === 1;
+  $("doseNote").textContent = noDose ? "Esta etapa no lleva bases: usá solo agua." : (first ? "Dosis inicial menor, para no pasarte." : "Sumalo a la misma solución.");
+  show($("doseNote"), true);
+  gauge($("g2"), first ? null : state.previousMS);
+  $("measureHint").textContent = "Mezclá, medí la EC y cargala acá.";
+  $("btnSiguiente").textContent = "Verificar EC";
+  show($("btnSiguiente"),true); show($("btnAdjust"),false);
+  $("ecMedida").readOnly=false; state.retry=false; state.pending=null;
+  show($("alertMain"),false);
+  $("btnFin").className="link"; $("btnAdjust").className="btn secondary";
+  show($("btnFin"), state.mode === "user");
+  $("ecMedida").value = "";
+  show($("e2"), false);
+  goStep(2);
+}
+
+function setAlert(type, text){
+  const a = $("alertMain");
+  a.className = "status " + type;
+  a.textContent = text;
+  show(a, true);
+}
+
+function finish(type, title, text){
+  const s = $("resStatus");
+  s.className = "status big " + type;
+  s.innerHTML = `<span class="ico">${type === "ok" ? "✓" : "!"}</span><div class="msgbox"><strong></strong><span></span></div>`;
+  s.querySelector("strong").textContent = title;
+  s.querySelector(".msgbox > span").textContent = text;
+  renderSummary();
+  goStep(3);
+}
+
+function renderSummary(){
+  const w = curWeek();
+  const a = fmt(w.phMin,1), b = fmt(w.phMax,1);
+  $("lead3").innerHTML = `Rango de pH para la semana ${w.week}:<br><b class="nw">${a}–${b}</b>`;
+  gauge($("g3"), state.lastMeasMS);
+  const L = num($("litros").value);
+  const target = state.mode === "user" ? fmtEC(state.ecTargetMS) : fmtRangeEC(state.ecMinMS, state.ecMaxMS);
+  $("recap").innerHTML = [
+    ["Volumen inicial", String(L).replace(".",",") + " L"],
+    ["Etapa", `Semana ${w.week} — ${w.phase}`],
+    ["EC del agua", fmtEC(state.ecWaterMS)],
+    ["EC objetivo", target],
+    ["Agregados realizados", String(state.step)],
+    ["EC final medida", state.lastMeasMS===null ? "No ingresada" : fmtEC(state.lastMeasMS)],
+    ["Nitromax total", fmtDoseNum(state.total.b1)+" mL"],
+    ["Activa total", fmtDoseNum(state.total.b2)+" mL"],
+    ["Esencial total", fmtDoseNum(state.total.b3)+" mL"]
+  ].map(r => `<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join("");
+}
+
+/* ---------- Lógica de cálculo (sin cambios respecto a la versión original) ---------- */
+function computeDT(){
+  const L = num($("litros").value);
+  if (!isFinite(L) || L <= 0) throw new Error("Cargá los litros del tanque (mayor a 0).");
+  const w = curWeek();
+  return { b1: w.b1*L, b2: w.b2*L, b3: w.b3*L };
+}
+
+function startFirstDose(){
+  const w = curWeek();
+  if (!w) throw new Error("Seleccioná la semana / etapa de cultivo.");
+  const mode = $("ecTargetMode").value;
+
+  const ecWaterUI = num($("ecAgua").value);
+  if ($("ecAgua").value.trim()==="") throw new Error("Cargá la EC de tu agua, medida antes de agregar nutrientes.");
+  if (!isFinite(ecWaterUI) || ecWaterUI < 0) throw new Error("Ingresá una EC del agua válida.");
+  const seW = scaleError(ecWaterUI, "EC del agua", true); if (seW) throw new Error(seW);
+  const ecWaterMS = toMS(ecWaterUI);
+
+  const ecTargetMS = ecTargetFromMode(w, mode);
+
+  let ecMinMS = w.ecMin;
+  let ecMaxMS = w.ecMax;
+
+  if (mode === "user"){
+    ecMinMS = ecTargetMS;
+    ecMaxMS = ecTargetMS;
+  }
+
+  if (w.week===12) return;
+  if (ecWaterMS >= ecTargetMS) throw new Error("La EC del agua ya alcanza o supera el objetivo. No agregues nutrientes; revisá el agua o el objetivo.");
+  const dt=computeDT();
+  let F1;
+
+  if (mode === "user"){
+    // Modo definido por usuario: la etapa define la proporción entre las 3 bases;
+    // la EC elegida define cuánto de esa combinación se necesita.
+    // Se agrega primero la mitad de la cantidad estimada usando la EC teórica
+    // de la etapa como referencia de la combinación completa.
+    F1 = (ecTargetMS - ecWaterMS) / (2 * w.ecTeo);
+  } else {
+    // Punto medio: lógica original.
+    F1 = (ecTargetMS - ecWaterMS) / (2 * ecTargetMS);
+  }
+
+  if (!isFinite(F1)) F1 = 0;
+  F1 = Math.max(0, Math.min(F1, 1));
+
+  const dose1 = makeDose(dt,F1);
+  if (emptyDose(dose1)) throw new Error("La dosis es demasiado pequeña para medirla con esta precisión.");
+  state=freshState();
+
+  state.step = 1;
+  state.ecWaterMS = ecWaterMS;
+  state.ecTargetMS = ecTargetMS;
+  state.ecMinMS = ecMinMS;
+  state.ecMaxMS = ecMaxMS;
+  state.mode = mode;
+  state.DT = dt;
+  state.previousMS=ecWaterMS;
+  addDose(dose1);
+
+  setDosePanel("Primer agregado", dose1, "");
+}
+
+const EPS=1e-9;
+const ORD=["Primer","Segundo","Tercer","Cuarto","Quinto"];
+function repeatMeasurement(why){
+  state.retry=true;
+  setAlert("warn",why+" Mezclá de nuevo la solución, volvé a medir y cargá el valor.");
+  $("ecMedida").value=""; $("ecMedida").focus({preventScroll:true});
+  $("alertMain").scrollIntoView({block:"center",behavior:"smooth"});
+  $("btnSiguiente").textContent="Confirmar medición";
+}
+function correction(m){
+  let f=(state.ecTargetMS-m)*state.Fsum/(m-state.ecWaterMS);
+  if(state.step===1) f=Math.min(f,state.Fprev*MAX_MULT_PER_STEP);
+  if(!Number.isFinite(f)||f<=0) throw new Error("No se puede calcular una dosis adicional válida.");
+  const dose=makeDose(state.DT,f);
+  if(state.step===1){ // no superar el límite ni por redondeo individual
+    for(const k of Object.keys(dose)){
+      const cap=state.lastDose[k]*MAX_MULT_PER_STEP;
+      if(dose[k]>cap+EPS) dose[k]=Math.max(0,cap<10?Math.floor((cap+EPS)*10)/10:Math.floor(cap+EPS));
+    }
+  }
+  if(emptyDose(dose)){ finish("warn","Ajuste demasiado pequeño","La cantidad adicional es demasiado pequeña para medirla con esta precisión."); return; }
+  state.previousMS=m; state.step++; addDose(dose);
+  setDosePanel(`${ORD[state.step-1]} agregado`,dose,"");
+}
+function resultFor(m){
+  const user=state.mode==="user", target=state.ecTargetMS;
+  if(user ? m>target+0.05+EPS : m>state.ecMaxMS+EPS){
+    finish("bad","EC superior al objetivo",`EC medida: ${fmtEC(m)}. Si querés bajarla, agregá agua gradualmente, homogeneizá y volvé a medir.`); return true;
+  }
+  if(user ? m>=target-EPS : m>=state.ecMinMS-EPS){
+    if(!user && target-m>0.05+EPS && state.step<MAX_STEPS){
+      state.pending=m;
+      setAlert("ok",`Objetivo alcanzado (${fmtEC(m)}). ¿Querés seguir ajustando?`);
+      $("btnFin").className="btn"; $("btnAdjust").className="btn secondary";
+      show($("btnSiguiente"),false); show($("btnAdjust"),true); show($("btnFin"),true); $("ecMedida").readOnly=true;
+      $("alertMain").scrollIntoView({block:"center",behavior:"smooth"});
+    }else finish("ok","Objetivo alcanzado",`EC medida: ${fmtEC(m)}.`);
+    return true;
+  }
+  return false;
+}
+function nextDose(){
+  if(state.pending!==null) return;
+  msg("e2","");
+  if(state.step<=0) throw new Error("Primero calculá el 1º agregado.");
+  const v=num($("ecMedida").value), m=toMS(v);
+  if(!Number.isFinite(m)||m<0) throw new Error("Ingresá una EC medida válida.");
+  const se=scaleError(v,"EC medida"); if(se) throw new Error(se);
+  const abnormal=m<=state.previousMS+EPS;
+  const denom=m-state.ecWaterMS;
+  const raw=denom>EPS?(state.ecTargetMS-m)*state.Fsum/denom:Infinity;
+  const cap=state.step===1 && raw>state.Fprev*MAX_MULT_PER_STEP+EPS;
+  if((abnormal || cap)&&!state.retry){ repeatMeasurement(abnormal ? "La EC no subió respecto de la medición anterior." : "La EC subió bastante menos de lo esperado."); return; }
+  state.lastMeasMS=m;
+  if(abnormal){ finish("warn","Verificar medición y dosificación","La EC no aumentó. Verificá el conductímetro, las cantidades agregadas y la homogeneización antes de continuar."); return; }
+  if(resultFor(m)) return;
+  if(state.step>=MAX_STEPS){ finish("warn","Objetivo no alcanzado",`EC medida: ${fmtEC(m)}. Se realizaron 5 agregados.`); return; }
+  correction(m);
+}
+
+function convertInputsOnUnitChange(prevUnit){
+  const nowUS = unitIsUS();
+  const wasUS = prevUnit === "uS";
+  if (nowUS === wasUS) return;
+  function convInput(id){
+    const el = $(id);
+    const v = num(el.value);
+    if (!isFinite(v)) return;
+    const vMS = wasUS ? v/1000 : v;
+    const vNew = nowUS ? vMS*1000 : vMS;
+    el.value = fmt(vNew, nowUS ? 0 : 2);
+  }
+  convInput("ecAgua");
+  convInput("ecMedida");
+  convInput("ecUser");
+}
+
+/* ---------- Inicio y eventos ---------- */
+function fire(el, type){ el.dispatchEvent(new Event(type, {bubbles:true})); }
+
+(function init(){
+  const s = $("semana"), wk = $("weeks");
+  const ph = document.createElement("option"); ph.value = ""; ph.textContent = "Elegí la semana"; s.appendChild(ph);
+  const FAMILY = ["Plántula","Vegetativo","Prefloración","Floración","Maduración","Lavado"];
+  const famOf = w => w.phase.startsWith("Plántula") ? 0 : w.phase.startsWith("Vegetativo") ? 1 : w.phase.startsWith("Prefloración") ? 2 : w.phase.startsWith("Floración") ? 3 : w.phase.startsWith("Maduración") ? 4 : 5;
+  WEEKS.forEach((w, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = `Semana ${w.week} — ${w.phase}`;
+    s.appendChild(opt);
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.i = idx; b.textContent = w.week;
+    b.style.background = `var(--s${famOf(w) + 1})`;
+    b.setAttribute("aria-label", `Semana ${w.week}, ${w.phase}`);
+    b.addEventListener("click", () => { s.value = idx; fire(s, "change"); });
+    wk.appendChild(b);
+  });
+  $("wkLeg").innerHTML = FAMILY.map((n, i) => `<span><i style="background:var(--s${i + 1})"></i>${n}</span>`).join("");
+  s.value = "";
+
+  document.querySelectorAll(".seg").forEach(sg => {
+    sg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      const sel = $(sg.dataset.for);
+      if (sel.value === b.dataset.v) return;
+      sel.value = b.dataset.v;
+      fire(sel, "change");
+    }));
+  });
+
+  toggleEcUser();
+  hydrateWeekUI();
+  resetAll();
+
+  $("semana").addEventListener("change", () => { fieldErr("semana",""); hydrateWeekUI(); resetAll(); });
+  $("litros").addEventListener("input", () => { fieldErr("litros",""); syncUI(); resetAll(); });
+  $("ecTargetMode").addEventListener("change", () => { toggleEcUser(); hydrateWeekUI(); resetAll(); });
+  $("ecUser").addEventListener("input", () => { fieldErr("ecUser",""); hydrateWeekUI(); resetAll(); });
+  $("ecAgua").addEventListener("input", () => { fieldErr("ecAgua",""); hydrateWeekUI(); resetAll(); });
+  $("ecMedida").addEventListener("input", () => { show($("e2"),false); $("ecMedida").setAttribute("aria-invalid","false"); });
+
+  let prevUnit = $("ecUnit").value;
+  $("ecUnit").addEventListener("change", () => {
+    convertInputsOnUnitChange(prevUnit);
+    prevUnit = $("ecUnit").value;
+    hydrateWeekUI();
+    resetAll();
+  });
+
+  $("btnInicio").addEventListener("click", () => {
+    msg("e1", ""); if (!validateStep1()) return;
+    try{ startFirstDose(); } catch(err){ msg("e1", err.message); }
+  });
+  $("btnSiguiente").addEventListener("click", () => {
+    try{ nextDose(); } catch(err){ msg("e2", err.message); $("ecMedida").setAttribute("aria-invalid","true"); $("ecMedida").focus({preventScroll:true}); }
+  });
+  $("btnAdjust").addEventListener("click", () => { try { if(state.pending!==null && state.step<MAX_STEPS) correction(state.pending); } catch(err){msg("e2",err.message);} });
+  $("btnFin").addEventListener("click", () => {
+    const v=num($("ecMedida").value);
+    if(Number.isFinite(v)&&v>=0){
+      state.lastMeasMS=toMS(v);
+      if(state.lastMeasMS>state.ecTargetMS+0.05+EPS && state.mode==="user"){
+        finish("bad","EC superior al objetivo","Si querés bajarla, agregá agua gradualmente, homogeneizá y volvé a medir."); return;
+      }
+    }else state.lastMeasMS=null;
+    finish("ok","Preparación finalizada",state.lastMeasMS===null ? "EC final no ingresada." : `EC medida: ${fmtEC(state.lastMeasMS)}.`);
+  });
+  $("back2").addEventListener("click", () => { show($("backConfirm"), true); $("backYes").focus(); });
+  $("backNo").addEventListener("click", () => show($("backConfirm"), false));
+  $("backYes").addEventListener("click", () => { show($("backConfirm"), false); resetAll(); goStep(1); });
+  $("ecMedida").addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); if(!$("btnSiguiente").hidden) $("btnSiguiente").click(); } });
+  $("copy").addEventListener("click", async () => {
+    const t = ["Preparación Hidrogreen", ...[...document.querySelectorAll("#recap li")].map(li => li.children[0].textContent+": "+li.children[1].textContent), $("lead3").textContent].join("\n");
+    try { await navigator.clipboard.writeText(t); $("copy").textContent="Resumen copiado"; } catch(e){ $("copy").textContent="No se pudo copiar"; }
+    setTimeout(()=>{$("copy").textContent="Copiar resumen";},2000);
+  });
+  $("again").addEventListener("click", () => { resetAll(); hydrateWeekUI(); goStep(1); });
+})();
+</script>
+
+</body>
+</html>
