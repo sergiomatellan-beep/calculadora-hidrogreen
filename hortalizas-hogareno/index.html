@@ -147,6 +147,11 @@ input[type=text]:focus{border-color:var(--accent)}
 .weeks button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 3px var(--surface) inset}
 .seg button:has(.ie)[aria-pressed="true"]::before{content:none}
 .row2.r1{display:block}
+.lbrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.lbrow .l{margin:0!important}
+.seg.un{display:inline-grid;border-radius:99px;padding:3px;border-width:2px;flex:none}.seg.un button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:99px}
+.seg.un button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);box-shadow:none}.seg.un button[aria-pressed="true"]::before{content:none}
+.rval{cursor:text;min-height:50px;display:flex;align-items:center;justify-content:center}.rval small{margin-left:4px}
+#ecEdit{margin:4px 0}#ecEdit input{text-align:center;font-size:30px;font-weight:800}
 .rval{font:800 38px/1.1 var(--font-body);text-align:center;color:var(--accent)}.rval small{font-size:17px;font-weight:600;color:var(--muted);margin-left:4px}.rval.empty{color:var(--muted);font-weight:600;font-size:24px}
 .rwrap{display:flex;align-items:center;gap:6px;margin-top:6px}
 .pm{flex:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--accent);background:var(--surface);color:var(--accent);font:700 28px/1 var(--font-body);cursor:pointer;padding:0}
@@ -304,16 +309,17 @@ input[aria-invalid="true"],input[aria-invalid="true"]:focus{border-color:var(--b
     <div class="inwrap"><input type="text" id="litros" inputmode="decimal" value="" placeholder="Ej. 20" autocomplete="off"><span class="suf">L</span></div><div class="chips" id="litrosChips" aria-label="Volúmenes frecuentes"><button type="button" data-l="10">10 L</button><button type="button" data-l="20">20 L</button><button type="button" data-l="50">50 L</button><button type="button" data-l="100">100 L</button></div><p class="ferr" id="fe-litros" hidden></p></div>
 
   <div class="row2 r1">
-    <div class="field"><span class="l" style="display:block;font-weight:600;margin-bottom:8px">Unidad de EC del medidor</span>
-      <div class="seg" data-for="ecUnit"><button type="button" data-v="mS">mS/cm</button><button type="button" data-v="uS">µS/cm</button></div>
-      <select id="ecUnit" hidden><option value="mS" selected>mS/cm</option><option value="uS">µS/cm</option></select></div>
-    <div class="field"><label class="l" for="ecAgua">EC del agua (sin nutrientes)</label>
-      <div class="rval" id="rVal" aria-live="polite">—</div>
+    <div class="field">
+      <div class="lbrow"><label class="l" for="ecAgua">EC del agua (sin nutrientes)</label>
+        <div class="seg un" data-for="ecUnit" aria-label="Unidad de EC del medidor"><button type="button" data-v="mS">mS/cm</button><button type="button" data-v="uS">µS/cm</button></div></div>
+      <select id="ecUnit" hidden><option value="mS" selected>mS/cm</option><option value="uS">µS/cm</option></select>
+      <div class="rval" id="rVal" role="button" tabindex="0" aria-label="Tocá para escribir el valor">—</div>
+      <div class="inwrap" id="ecEdit" hidden><input type="text" id="ecAgua" inputmode="decimal" value="" placeholder="Ej. 0,30" autocomplete="off"><span class="suf usuf">mS/cm</span></div>
       <div class="rwrap"><button type="button" class="pm" id="rMinus" aria-label="Bajar">−</button>
         <div class="rule"><div class="sc" id="rSc" tabindex="0" role="slider" aria-label="EC del agua"></div></div>
         <button type="button" class="pm" id="rPlus" aria-label="Subir">+</button></div>
-      <p class="hint" style="text-align:center;margin:6px 0 10px">Deslizá la regla, tocá − y + o escribí el valor:</p>
-      <div class="inwrap"><input type="text" id="ecAgua" inputmode="decimal" value="" placeholder="Ej. 0,30" autocomplete="off"><span class="suf usuf">mS/cm</span></div><p class="ferr" id="fe-ecAgua" hidden></p></div>
+      <p class="hint" style="text-align:center;margin:6px 0 0">Deslizá la regla, usá − y + o tocá el número para escribirlo.</p>
+      <p class="ferr" id="fe-ecAgua" hidden></p></div>
   </div>
   <div class="status warn" id="alertAgua" hidden></div>
 
@@ -989,6 +995,10 @@ function buildEstadioUI(sem){
     const k=Math.round((unitIsUS()? v/10 : v*100)); show_(Math.max(0,Math.min(MAXK,k))); const kk=Math.max(0,Math.min(MAXK,k)); if(Math.abs(sc.scrollLeft-kk*TK)>4) move(kk,false);
     if(k>MAXK||k<0){ $("rVal").innerHTML=(unitIsUS()?String(Math.round(v)):fmt(v,2))+"<small>"+(unitIsUS()?"µS/cm":"mS/cm")+"</small>"; } }
   $("ecAgua").addEventListener("input",()=>{ if(document.activeElement===$("ecAgua")) sync(); });
+  const edit=()=>{ $("rVal").hidden=true; $("ecEdit").hidden=false; $("ecAgua").focus(); };
+  $("rVal").addEventListener("click",edit); $("rVal").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();edit();} });
+  $("ecAgua").addEventListener("blur",()=>{ $("ecEdit").hidden=true; $("rVal").hidden=false; sync(); });
+  $("ecAgua").addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault();$("ecAgua").blur();} });
   $("ecUnit").addEventListener("change",()=>setTimeout(sync,0));
   $("again").addEventListener("click",()=>setTimeout(sync,0));
   $("backYes").addEventListener("click",()=>setTimeout(sync,0));
