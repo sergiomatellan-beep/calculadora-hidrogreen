@@ -1,7 +1,7 @@
 # calculadora-hidrogreen
-Calculadoras EC/pH de Hidrogreen, para cultivos eficientes. Versión 2.0 (dic 2026).
+Calculadoras EC/pH de Hidrogreen, para cultivos eficientes. Versión 2.1 (dic 2026).
 
-- `index.html`: portal con dos botones, Canna y Hortalizas.
+- `index.html`: redirige a `canna/`. Canna y Hortalizas son calculadoras separadas.
 - `canna/`: Línea Canna (Nitromax, Activa, Esencial).
 - `hortalizas/`: Línea Hortalizas · Cultivo chico (Nitro, Macro, Micro).
 - `hortalizas/invernadero/`: Línea Hortalizas · Invernadero.
