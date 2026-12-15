@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipos · EC del agua | Hidrogreen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f0f2e8;--surface:#fff;--fg:#1c231d;--muted:#56635a;--line:#d8dfcc;--band:#1e4d2b;--acc:#D4A017}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 'Outfit',system-ui,sans-serif;padding:16px}
+.w{max-width:480px;margin:0 auto}h1{font:700 26px 'Fraunces',serif;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 18px}
+.opt{background:var(--surface);border-radius:20px;padding:16px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,50,30,.06),0 10px 28px rgba(20,50,30,.09)}
+.opt h2{font:700 20px 'Fraunces',serif;margin:0 0 2px}.opt p.d{color:var(--muted);margin:0 0 12px;font-size:15px}
+label.l{font-weight:600;display:block;margin-bottom:8px}
+.val{font:800 40px/1 'Outfit';text-align:center;color:var(--band)}.val small{font-size:18px;font-weight:600;color:var(--muted);margin-left:4px}
+/* A regla */
+.rule{position:relative;margin:10px -16px 0}
+.rule .sc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 20px);-webkit-overflow-scrolling:touch}
+.rule .sc::-webkit-scrollbar{display:none}
+.tk{flex:none;width:40px;height:84px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:13px;color:var(--muted);cursor:pointer}
+.tk i{display:block;width:2px;background:#b9c4ae;margin-bottom:4px;height:22px}.tk.m i{height:40px;background:#7d8a80}.tk span{height:18px}
+.rule::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--acc);border-radius:4px;z-index:2;pointer-events:none}
+.rule::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--surface),transparent 22%,transparent 78%,var(--surface));pointer-events:none}
+/* B slider */
+.sl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.pm{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--band);background:var(--surface);color:var(--band);font:700 28px/1 'Outfit';cursor:pointer}
+input[type=range]{flex:1;height:44px;accent-color:var(--band)}
+.mk{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:0 62px}
+/* C tarjetas */
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 10px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.cd{flex:none;width:150px;scroll-snap-align:center;border:3px solid var(--line);border-radius:18px;padding:14px 12px;background:var(--surface);cursor:pointer;text-align:center;font:inherit;color:inherit}
+.cd[aria-pressed=true]{border-color:var(--band);background:#e2edda}.cd svg{width:40px;height:40px;stroke:var(--band);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cd b{display:block;font-size:18px;margin-top:4px}.cd small{display:block;color:var(--muted);font-size:14px}.cd em{display:block;font:800 22px 'Outfit';font-style:normal;margin-top:6px;color:var(--band)}
+.free{display:block;margin:10px auto 0;background:none;border:0;color:var(--band);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px}
+.fi{display:none;margin-top:6px}.fi.on{display:block}.fi input{width:100%;font:700 26px 'Outfit';text-align:center;padding:12px;border:3px solid var(--line);border-radius:14px}
+</style></head><body><div class="w">
+<h1>EC del agua · 3 opciones</h1><p class="sub">Probalas en el celu. Todas guardan el valor en µS/cm y dejan escribirlo a mano.</p>
+
+<section class="opt"><h2>A · Regla deslizable</h2><p class="d">Arrastrás la regla hasta el valor, como un dial. Pasos de 10 µS/cm.</p>
+<label class="l">EC del agua (sin nutrientes)</label><div class="val" id="vA">300<small>µS/cm</small></div>
+<div class="rule"><div class="sc" id="scA"></div></div>
+<button class="free" data-f="A">Escribir el valor</button><div class="fi" id="fiA"><input inputmode="decimal" placeholder="Ej. 300"></div></section>
+
+<section class="opt"><h2>B · Deslizador con + y −</h2><p class="d">Un slider grande con botones para afinar de a 10.</p>
+<label class="l">EC del agua (sin nutrientes)</label><div class="val" id="vB">300<small>µS/cm</small></div>
+<div class="sl"><button class="pm" id="mB" aria-label="Menos">−</button><input type="range" id="rB" min="0" max="1500" step="10" value="300"><button class="pm" id="pB" aria-label="Más">+</button></div>
+<div class="mk"><span>0</span><span>500</span><span>1000</span><span>1500</span></div>
+<button class="free" data-f="B">Escribir el valor</button><div class="fi" id="fiB"><input inputmode="decimal" placeholder="Ej. 300"></div></section>
+
+<section class="opt"><h2>C · Tarjetas por tipo de agua</h2><p class="d">Si no medís, elegís tu tipo de agua (valor típico). Si medís, tocás «Otra» y lo escribís. Deslizá las tarjetas.</p>
+<label class="l">¿Qué agua usás?</label><div class="val" id="vC">300<small>µS/cm</small></div>
+<div class="car" id="carC"></div>
+<div class="fi on" id="fiC" hidden><input inputmode="decimal" placeholder="Ej. 450"></div></section>
+</div>
+<script>
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).innerHTML=Math.round(v)+"<small>µS/cm</small>";
+// A
+const sc=$("scA");for(let v=0;v<=1500;v+=10){const t=document.createElement("div");t.className="tk"+(v%100===0?" m":"");t.dataset.v=v;t.innerHTML=`<i></i><span>${v%100===0?v:""}</span>`;t.onclick=()=>sc.scrollTo({left:(v/10)*40,behavior:"smooth"});sc.appendChild(t)}
+let tm;sc.addEventListener("scroll",()=>{const v=Math.max(0,Math.min(1500,Math.round(sc.scrollLeft/40)*10));set("vA",v)});
+requestAnimationFrame(()=>sc.scrollLeft=30*40);
+// B
+const r=$("rB"),upd=()=>set("vB",r.value);r.oninput=upd;$("mB").onclick=()=>{r.value=Math.max(0,+r.value-10);upd()};$("pB").onclick=()=>{r.value=Math.min(1500,+r.value+10);upd()};
+// C
+const W=[["Lluvia / destilada",20,"M12 3C8 9 5 13 5 17a7 7 0 0 0 14 0c0-4-3-8-7-14z","muy pura"],["Agua de red",300,"M4 20V10l8-6 8 6v10zM9 20v-6h6v6","canilla"],["Agua de pozo",600,"M6 4h12M8 4v6M16 4v6M5 10h14l-1 10H6z","más dura"],["Otra",null,"M12 5v14M5 12h14","escribila"]];
+const car=$("carC");W.forEach((w,i)=>{const b=document.createElement("button");b.className="cd";b.setAttribute("aria-pressed",i===1);b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${w[2]}"/></svg><b>${w[0]}</b><small>${w[3]}</small><em>${w[1]===null?"?":w[1]+" µS"}</em>`;
+ b.onclick=()=>{car.querySelectorAll(".cd").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");$("fiC").hidden=w[1]!==null;if(w[1]!==null)set("vC",w[1]);else $("fiC").querySelector("input").focus()};car.appendChild(b)});
+$("fiC").querySelector("input").oninput=e=>{const v=parseFloat(e.target.value.replace(",","."));if(v>=0)set("vC",v)};
+// escribir
+document.querySelectorAll(".free").forEach(b=>b.onclick=()=>{const f=$("fi"+b.dataset.f);f.classList.toggle("on");f.querySelector("input").focus()});
+["A","B"].forEach(k=>$("fi"+k).querySelector("input").oninput=e=>{const v=parseFloat(e.target.value.replace(",","."));if(v>=0){set("v"+k,v);if(k==="A")sc.scrollLeft=Math.min(1500,v)/10*40;else r.value=Math.min(1500,v)}});
+</script></body></html>
