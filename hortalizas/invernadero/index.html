@@ -93,7 +93,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logo{display:block;height:38px;width:auto;margin-bottom:18px}
 .hero .home{display:inline-block;color:var(--band-fg);opacity:.85;font-size:14px;font-weight:600;text-decoration:none;margin:0 0 8px;padding:4px 0}
 .hero .home:hover{opacity:1;text-decoration:underline}
-.linenav{display:inline-flex;margin-top:14px;background:rgba(255,255,255,.12);border-radius:99px;padding:3px;gap:2px}
+.linenav{display:flex;width:fit-content;max-width:100%;justify-self:start;align-self:start;margin-top:14px;background:rgba(255,255,255,.12);border-radius:99px;padding:3px;gap:2px}
 .linenav a{color:var(--band-fg);text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
 .linenav a[aria-current="page"]{background:var(--line-acc);color:#1b1500}
 .compact .linenav,.compact .home{display:none}
@@ -264,7 +264,7 @@ input[aria-invalid="true"],input[aria-invalid="true"]:focus{border-color:var(--b
   <p class="eyebrow">Línea Hortalizas · Invernadero</p>
   <h1>Calculadora EC/pH</h1>
   <p class="bases-line"><span><i style="background:#8fd17a"></i>Base A: Nitro</span><span><i style="background:#c4e03a"></i>Base B: Macro</span><span><i style="background:#f08a8a"></i>Base C: Micro</span></p>
-  <nav class="linenav" aria-label="Tipo de cultivo"><a href="../">Cultivo chico</a><a href="./" aria-current="page">Invernadero</a></nav>
+  <nav class="linenav" aria-label="Tipo de cultivo"><a href="../">Cultivo hogareño</a><a href="./" aria-current="page">Invernadero</a></nav>
 </div></header>
 
 <nav class="steps" aria-label="Progreso"><div class="in">
