@@ -309,10 +309,10 @@ input[aria-invalid="true"],input[aria-invalid="true"]:focus{border-color:var(--b
     <select id="semana" hidden></select></div>
 
   <div class="field"><span class="l" style="display:block;font-weight:600;margin-bottom:8px">EC objetivo</span>
-    <div class="seg" data-for="ecTargetMode"><button type="button" data-v="mid">Recomendada</button><button type="button" data-v="user">La elijo yo</button></div>
-    <select id="ecTargetMode" hidden><option value="mid" selected>Recomendada</option><option value="user">La elijo yo</option></select>
+    <div class="seg" data-for="ecTargetMode"><button type="button" data-v="mid">Según etapa</button><button type="button" data-v="user">Definido por usuario</button></div>
+    <select id="ecTargetMode" hidden><option value="mid" selected>Según etapa</option><option value="user">Definido por usuario</option></select>
     <p class="hint" id="modeHint"></p></div>
-  <div class="field" id="ecUserWrap" hidden><label class="l" for="ecUser">Tu EC objetivo</label>
+  <div class="field" id="ecUserWrap" hidden><label class="l" for="ecUser">EC objetivo definida por usuario</label>
     <div class="inwrap"><input type="text" id="ecUser" inputmode="decimal" placeholder="Ej. 1,85" autocomplete="off"><span class="suf usuf">mS/cm</span></div><p class="ferr" id="fe-ecUser" hidden></p></div>
 
   <div class="status ok" id="washNotice" hidden></div>
