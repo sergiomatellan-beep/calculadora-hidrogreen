@@ -146,23 +146,7 @@ input[type=text]:focus{border-color:var(--accent)}
 .weeks button:hover{transform:translateY(-1px)}
 .weeks button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 3px var(--surface) inset}
 .seg button:has(.ie)[aria-pressed="true"]::before{content:none}
-.row2.r1{display:block}
-.lbrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.lbrow .l{margin:0!important}
-.seg.un{display:inline-grid;border-radius:99px;padding:3px;border-width:2px;flex:none}.seg.un button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:99px}
-.seg.un button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);box-shadow:none}.seg.un button[aria-pressed="true"]::before{content:none}
-.rval{cursor:text;min-height:50px;display:flex;align-items:center;justify-content:center}.rval small{margin-left:4px}
-#ecEdit{margin:4px 0}#ecEdit input{text-align:center;font-size:30px;font-weight:800}
-.rval{font:800 38px/1.1 var(--font-body);text-align:center;color:var(--accent)}.rval small{font-size:17px;font-weight:600;color:var(--muted);margin-left:4px}.rval.empty{color:var(--muted);font-weight:600;font-size:24px}
-.rwrap{display:flex;align-items:center;gap:6px;margin-top:6px}
-.pm{flex:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--accent);background:var(--surface);color:var(--accent);font:700 28px/1 var(--font-body);cursor:pointer;padding:0}
-.pm:active{background:var(--accent-soft)}
-.rule{position:relative;flex:1;min-width:0}
-.rule .sc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 16px);-webkit-overflow-scrolling:touch;border-radius:12px}
-.rule .sc::-webkit-scrollbar{display:none}.rule .sc:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.tk{flex:none;width:32px;height:76px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12.5px;color:var(--muted);cursor:pointer}
-.tk i{display:block;width:2px;height:18px;background:var(--line);margin-bottom:4px}.tk.m i{height:34px;background:var(--field)}.tk span{height:18px}
-.rule::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line-acc);border-radius:4px;z-index:2;pointer-events:none}
-.rule::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--surface),transparent 20%,transparent 80%,var(--surface));pointer-events:none;border-radius:12px}
+
 .seg button .ie{width:24px;height:24px;display:block;margin:0 auto 4px}
 .seg.v{grid-auto-flow:row;grid-auto-columns:auto}.seg.v button{text-align:left;padding:12px 14px}
 .wk-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13.5px}
@@ -308,18 +292,12 @@ input[aria-invalid="true"],input[aria-invalid="true"]:focus{border-color:var(--b
   <div class="field"><label class="l" for="litros">Litros a preparar (L)</label>
     <div class="inwrap"><input type="text" id="litros" inputmode="decimal" value="" placeholder="Ej. 20" autocomplete="off"><span class="suf">L</span></div><div class="chips" id="litrosChips" aria-label="Volúmenes frecuentes"><button type="button" data-l="10">10 L</button><button type="button" data-l="20">20 L</button><button type="button" data-l="50">50 L</button><button type="button" data-l="100">100 L</button></div><p class="ferr" id="fe-litros" hidden></p></div>
 
-  <div class="row2 r1">
-    <div class="field">
-      <div class="lbrow"><label class="l" for="ecAgua">EC del agua (sin nutrientes)</label>
-        <div class="seg un" data-for="ecUnit" aria-label="Unidad de EC del medidor"><button type="button" data-v="mS">mS/cm</button><button type="button" data-v="uS">µS/cm</button></div></div>
-      <select id="ecUnit" hidden><option value="mS" selected>mS/cm</option><option value="uS">µS/cm</option></select>
-      <div class="rval" id="rVal" role="button" tabindex="0" aria-label="Tocá para escribir el valor">—</div>
-      <div class="inwrap" id="ecEdit" hidden><input type="text" id="ecAgua" inputmode="decimal" value="" placeholder="Ej. 0,30" autocomplete="off"><span class="suf usuf">mS/cm</span></div>
-      <div class="rwrap"><button type="button" class="pm" id="rMinus" aria-label="Bajar">−</button>
-        <div class="rule"><div class="sc" id="rSc" tabindex="0" role="slider" aria-label="EC del agua"></div></div>
-        <button type="button" class="pm" id="rPlus" aria-label="Subir">+</button></div>
-      <p class="hint" style="text-align:center;margin:6px 0 0">Deslizá la regla, usá − y + o tocá el número para escribirlo.</p>
-      <p class="ferr" id="fe-ecAgua" hidden></p></div>
+  <div class="row2">
+    <div class="field"><span class="l" style="display:block;font-weight:600;margin-bottom:8px">Unidad de EC del medidor</span>
+      <div class="seg" data-for="ecUnit"><button type="button" data-v="mS">mS/cm</button><button type="button" data-v="uS">µS/cm</button></div>
+      <select id="ecUnit" hidden><option value="mS" selected>mS/cm</option><option value="uS">µS/cm</option></select></div>
+    <div class="field"><label class="l" for="ecAgua">EC del agua (sin nutrientes)</label>
+      <div class="inwrap"><input type="text" id="ecAgua" inputmode="decimal" value="" placeholder="Ej. 0,30" autocomplete="off"><span class="suf usuf">mS/cm</span></div><p class="ferr" id="fe-ecAgua" hidden></p></div>
   </div>
   <div class="status warn" id="alertAgua" hidden></div>
 
@@ -331,10 +309,10 @@ input[aria-invalid="true"],input[aria-invalid="true"]:focus{border-color:var(--b
     <select id="semana" hidden></select></div>
 
   <div class="field"><span class="l" style="display:block;font-weight:600;margin-bottom:8px">EC objetivo</span>
-    <div class="seg" data-for="ecTargetMode"><button type="button" data-v="mid">Según etapa</button><button type="button" data-v="user">Otra EC objetivo</button></div>
-    <select id="ecTargetMode" hidden><option value="mid" selected>Según etapa</option><option value="user">Otra EC objetivo</option></select>
+    <div class="seg" data-for="ecTargetMode"><button type="button" data-v="mid">Recomendada</button><button type="button" data-v="user">La elijo yo</button></div>
+    <select id="ecTargetMode" hidden><option value="mid" selected>Recomendada</option><option value="user">La elijo yo</option></select>
     <p class="hint" id="modeHint"></p></div>
-  <div class="field" id="ecUserWrap" hidden><label class="l" for="ecUser">EC objetivo que querés alcanzar</label>
+  <div class="field" id="ecUserWrap" hidden><label class="l" for="ecUser">Tu EC objetivo</label>
     <div class="inwrap"><input type="text" id="ecUser" inputmode="decimal" placeholder="Ej. 1,85" autocomplete="off"><span class="suf usuf">mS/cm</span></div><p class="ferr" id="fe-ecUser" hidden></p></div>
 
   <div class="status ok" id="washNotice" hidden></div>
@@ -377,7 +355,7 @@ input[aria-invalid="true"],input[aria-invalid="true"]:focus{border-color:var(--b
   <ul class="recap" id="recap"></ul>
   <div class="actions"><button class="btn" id="again">Preparar otra solución</button><button class="btn secondary" id="wa">Enviar por WhatsApp</button><button class="link" id="copy">Copiar resumen</button></div>
 </section>
-<p class="foot">Hidrogreen · Línea Hortalizas · Hogareño · v2.4 · dic 2026<br>Calibrá el conductímetro con regularidad para medir bien.</p>
+<p class="foot">Hidrogreen · Línea Hortalizas · Hogareño · v2.5 · dic 2026<br>Calibrá el conductímetro con regularidad para medir bien.</p>
 </main>
 
 <footer class="goal" id="goalBar" aria-label="Valores objetivo" hidden><div class="in">
@@ -978,32 +956,6 @@ function buildEstadioUI(sem){
   });
   $("again").addEventListener("click", () => { resetAll(); hydrateWeekUI(); goStep(1); });
 
-/* ---------- Regla deslizable de EC del agua ---------- */
-(function regla(){
-  const sc=$("rSc"), TK=32, MAXK=150; let lock=0, cur=null;
-  for(let k=0;k<=MAXK;k++){ const t=document.createElement("div"); t.className="tk"+(k%10===0?" m":""); t.dataset.k=k; t.innerHTML="<i></i><span></span>"; t.onclick=()=>commit(k,true); sc.appendChild(t); }
-  function lab(){ const us=unitIsUS(); sc.querySelectorAll(".tk.m").forEach(t=>{ const k=+t.dataset.k; t.lastChild.textContent = us ? String(k*10) : fmt(k/100,1); }); }
-  function show_(k){ cur=k; const us=unitIsUS(); const r=$("rVal"); r.classList.toggle("empty",k===null);
-    r.innerHTML = k===null ? "Deslizá para elegir" : (us ? String(k*10) : fmt(k/100,2)) + "<small>"+(us?"µS/cm":"mS/cm")+"</small>"; }
-  function move(k,smooth){ lock=Date.now()+(smooth?500:150); sc.scrollTo({left:k*TK,behavior:smooth?"smooth":"auto"}); }
-  function commit(k,smooth){ k=Math.max(0,Math.min(MAXK,k)); const us=unitIsUS(); $("ecAgua").value = us ? String(k*10) : fmt(k/100,2); show_(k); move(k,smooth); fire($("ecAgua"),"input"); }
-  sc.addEventListener("scroll",()=>{ if(Date.now()<lock) return; const k=Math.max(0,Math.min(MAXK,Math.round(sc.scrollLeft/TK))); if(k===cur) return; const us=unitIsUS(); $("ecAgua").value = us ? String(k*10) : fmt(k/100,2); show_(k); fire($("ecAgua"),"input"); });
-  const step=d=>commit((cur===null?30:cur)+d,true);
-  $("rMinus").onclick=()=>step(-1); $("rPlus").onclick=()=>step(1);
-  sc.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"){e.preventDefault();step(1)} if(e.key==="ArrowLeft"){e.preventDefault();step(-1)} });
-  function sync(){ lab(); const v=num($("ecAgua").value); if(!isFinite(v)||$("ecAgua").value.trim()===""){ show_(null); move(30,false); return; }
-    const k=Math.round((unitIsUS()? v/10 : v*100)); show_(Math.max(0,Math.min(MAXK,k))); const kk=Math.max(0,Math.min(MAXK,k)); if(Math.abs(sc.scrollLeft-kk*TK)>4) move(kk,false);
-    if(k>MAXK||k<0){ $("rVal").innerHTML=(unitIsUS()?String(Math.round(v)):fmt(v,2))+"<small>"+(unitIsUS()?"µS/cm":"mS/cm")+"</small>"; } }
-  $("ecAgua").addEventListener("input",()=>{ if(document.activeElement===$("ecAgua")) sync(); });
-  const edit=()=>{ $("rVal").hidden=true; $("ecEdit").hidden=false; $("ecAgua").focus(); };
-  $("rVal").addEventListener("click",edit); $("rVal").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();edit();} });
-  $("ecAgua").addEventListener("blur",()=>{ $("ecEdit").hidden=true; $("rVal").hidden=false; sync(); });
-  $("ecAgua").addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault();$("ecAgua").blur();} });
-  $("ecUnit").addEventListener("change",()=>setTimeout(sync,0));
-  $("again").addEventListener("click",()=>setTimeout(sync,0));
-  $("backYes").addEventListener("click",()=>setTimeout(sync,0));
-  requestAnimationFrame(sync); window.__reglaSync=sync;
-})();
 })();
 </script>
 
